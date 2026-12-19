@@ -1,5 +1,4 @@
 
-To exit full screen, press esc
 <!DOCTYPE html>
 <html lang="id"><head><script id="deployCfgInject">window.__PORTAL_DEPLOY_CFG__ = {"gasUrl":"https://script.google.com/macros/s/AKfycbwwHsMKVQVAE8_-fEqiLQqtOuZH7YzXGh3kWr0qNMhc0BU7fzbYv_CEVkVgq5SJ4t1Y/exec","publicUrl":"https://portal-smpn25-kerinci.pages.dev","geminiKey":""};</script>
   <meta charset="UTF-8">
@@ -1097,7 +1096,7 @@ To exit full screen, press esc
         const url = URL.createObjectURL(new Blob(['\ufeff', doc], { type: 'application/msword;charset=utf-8' }));
         const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        toast(\`Word "\${filename}" berhasil diunduh.\`, 'success');
+        toast(`Word "\${filename}" berhasil diunduh.`, 'success');
       }
 
       /* =====================================================================
@@ -2784,14 +2783,8 @@ Saran Tindak Lanjut: ${ses.saran}`;
         if (tab === 'heal') {
           document.getElementById('opsModalTitle').textContent = '🩺 Self-Healing Diagnostics';
           const res = runSelfHealing();
-          document.getElementById('opsHealBox').textContent = `Perbaikan (${res.fixed.length}):
-- ${res.fixed.join('
-- ') || 'Tidak ada'}
-
-` +
-            `Peringatan (${res.warnings.length}):
-- ${res.warnings.join('
-- ') || 'Tidak ada'}`;
+          document.getElementById('opsHealBox').textContent = `Perbaikan (${res.fixed.length}):\n- ${res.fixed.join('\n- ') || 'Tidak ada'}\n\n` +
+            `Peringatan (${res.warnings.length}):\n- ${res.warnings.join('\n- ') || 'Tidak ada'}`;
         }
       }
 
@@ -3126,4 +3119,4 @@ Saran Tindak Lanjut: ${ses.saran}`;
   </script>
 
 </body></html>
-Displaying index_full_portal_ops.html.
+Displaying index_full_portal_ops_v5.html.
