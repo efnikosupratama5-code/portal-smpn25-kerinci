@@ -1,0 +1,2434 @@
+<!DOCTYPE html>
+<html lang="id"><head><script id="deployCfgInject">window.__PORTAL_DEPLOY_CFG__ = {"gasUrl":"https://script.google.com/macros/s/AKfycbwwHsMKVQVAE8_-fEqiLQqtOuZH7YzXGh3kWr0qNMhc0BU7fzbYv_CEVkVgq5SJ4t1Y/exec","publicUrl":"https://portal-smpn25-kerinci.pages.dev","geminiKey":""};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Terpadu SMP Negeri 25 Kerinci — Preview v7.0 (3 Pilar Terintegrasi + Gemini AI + Anti-Blokir WA/HP)</title>
+  <style>
+    /* =====================================================================
+       PALET GELAP-NAVY ASLI COMMAND CENTER GURU v5.0 -> v7.0 TERPADU
+       ===================================================================== */
+    :root {
+      --bg: #090f1e;
+      --surface: #111c33;
+      --surface2: #172542;
+      --surface3: #0d1629;
+      --border: #263759;
+      --border-hi: #3b527e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --blue: #2563eb;
+      --green: #16a34a;
+      --emerald: #059669;
+      --amber: #d97706;
+      --red: #dc2626;
+      --indigo: #4f46e5;
+      --teal: #0d9488;
+      --radius: 12px;
+      --font-ui: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --paper-font: "Times New Roman", Times, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: var(--font-ui); font-size: 13.5px; line-height: 1.5;
+      min-height: 100vh; overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--surface3); }
+    ::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 4px; }
+
+    /* ===== SIMULASI BANNER ANTI-BLOKIR WHATSAPP ===== */
+    #waBanner {
+      display: none; position: sticky; top: 0; z-index: 95;
+      background: linear-gradient(90deg, #b45309, #d97706);
+      color: #fff; padding: 9px 16px; font-size: 12.5px;
+      align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      border-bottom: 1px solid #fbbf24;
+    }
+    #waBanner.show { display: flex; }
+
+    /* ===== STICKY HEADER ===== */
+    .app-header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(13, 22, 41, 0.96); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: #fff; border: 1px solid var(--border-hi);
+      display: flex; align-items: center; justify-content: center;
+      padding: 2px; flex-shrink: 0; overflow: hidden;
+    }
+    .brand-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.2px; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .header-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    /* ===== BADGES & BUTTONS ===== */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      border: 1px solid transparent; white-space: nowrap;
+    }
+    .badge-accent { background: rgba(56,189,248,.14); color: var(--accent); border-color: rgba(56,189,248,.35); }
+    .badge-green { background: rgba(22,163,74,.16); color: #4ade80; border-color: rgba(74,222,128,.35); }
+    .badge-amber { background: rgba(217,119,6,.18); color: #fbbf24; border-color: rgba(251,191,36,.35); }
+    .badge-red { background: rgba(220,38,38,.18); color: #f87171; border-color: rgba(248,113,113,.35); }
+    .badge-indigo { background: rgba(79,70,229,.22); color: #a5b4fc; border-color: rgba(129,140,248,.35); }
+    .badge-teal { background: rgba(13,148,136,.2); color: #5eead4; border-color: rgba(45,212,191,.35); }
+    .badge-muted { background: var(--surface2); color: var(--muted); border-color: var(--border); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 7px 11px; border-radius: 9px; font-size: 12px; font-weight: 600;
+      cursor: pointer; border: 1px solid var(--border);
+      background: var(--surface2); color: var(--text);
+      transition: background .15s, border-color .15s, transform .08s;
+      font-family: inherit; white-space: nowrap; text-decoration: none;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--border-hi); background: #1e3156; }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 7px; }
+    .btn-xs { padding: 3px 7px; font-size: 10.5px; border-radius: 6px; }
+    .btn-primary { background: var(--blue); border-color: #3b82f6; color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: #1d4ed8; }
+    .btn-accent { background: rgba(56,189,248,.16); border-color: rgba(56,189,248,.45); color: var(--accent); }
+    .btn-green { background: var(--emerald); border-color: #10b981; color: #fff; }
+    .btn-green:hover:not(:disabled) { background: #047857; }
+    .btn-amber { background: rgba(217,119,6,.22); border-color: rgba(251,191,36,.45); color: #fcd34d; }
+    .btn-red { background: rgba(220,38,38,.22); border-color: rgba(248,113,113,.45); color: #fca5a5; }
+    .btn-indigo { background: var(--indigo); border-color: #6366f1; color: #fff; }
+    .btn-teal { background: var(--teal); border-color: #14b8a6; color: #fff; }
+
+    /* ===== 3 PILLAR SWITCHER BESAR ===== */
+    .pillar-bar-wrap {
+      background: var(--surface3); border-bottom: 1px solid var(--border);
+      padding: 12px 16px 10px;
+    }
+    .pillar-grid {
+      max-width: 1640px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+    }
+    .pillar-card {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 11px 14px; text-align: left;
+      cursor: pointer; color: var(--text); font-family: inherit;
+      display: flex; flex-direction: column; gap: 4px;
+      transition: all .18s ease; position: relative;
+    }
+    .pillar-card:hover { border-color: var(--border-hi); background: var(--surface2); transform: translateY(-1px); }
+    .pillar-card.active-p1 { border-color: var(--emerald); background: linear-gradient(135deg, rgba(5,150,105,.22), var(--surface)); box-shadow: 0 0 0 1px rgba(16,185,129,.35); }
+    .pillar-card.active-p2 { border-color: var(--accent); background: linear-gradient(135deg, rgba(37,99,235,.22), var(--surface)); box-shadow: 0 0 0 1px rgba(56,189,248,.35); }
+    .pillar-card.active-p3 { border-color: #818cf8; background: linear-gradient(135deg, rgba(79,70,229,.25), var(--surface)); box-shadow: 0 0 0 1px rgba(129,140,248,.35); }
+    .pillar-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .pillar-name { font-size: 13.5px; font-weight: 800; }
+    .pillar-desc { font-size: 11.5px; color: var(--muted); }
+
+    .sync-strip {
+      max-width: 1640px; margin: 8px auto 0;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted);
+      background: rgba(17,28,51,.7); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 12px;
+    }
+    .sync-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    /* ===== SUB-TABS PER PILAR ===== */
+    .sub-tabs {
+      display: flex; gap: 5px; overflow-x: auto;
+      background: var(--surface3); border-bottom: 1px solid var(--border);
+      padding: 8px 16px 0;
+    }
+    .sub-tab-btn {
+      padding: 8px 14px; border: 1px solid transparent; border-bottom: none;
+      border-radius: 9px 9px 0 0; background: transparent; color: var(--muted);
+      font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+      margin-bottom: -1px; font-family: inherit; transition: all .15s;
+    }
+    .sub-tab-btn:hover { color: var(--text); background: rgba(23,37,66,.5); }
+    .sub-tab-btn.active { background: var(--bg); color: var(--accent); border-color: var(--border); border-bottom: 1px solid var(--bg); }
+
+    /* ===== MAIN & PANELS ===== */
+    .app-main { padding: 16px; max-width: 1640px; margin: 0 auto; }
+    .pillar-pane { display: none; }
+    .pillar-pane.active { display: block; animation: fadeIn .18s ease; }
+    .sub-pane { display: none; }
+    .sub-pane.active { display: block; animation: fadeIn .15s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 15px; margin-bottom: 14px;
+    }
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 12px; padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-title { font-size: 14.5px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+    .card-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* ===== KPI & GRIDS ===== */
+    .kpi-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .kpi-label { font-size: 10.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .kpi-val { font-size: 22px; font-weight: 800; line-height: 1.2; }
+    .kpi-sub { font-size: 11px; color: var(--muted); }
+    .kpi-accent { border-left: 4px solid var(--accent); }
+    .kpi-green { border-left: 4px solid var(--emerald); }
+    .kpi-amber { border-left: 4px solid var(--amber); }
+    .kpi-red { border-left: 4px solid var(--red); }
+    .kpi-indigo { border-left: 4px solid var(--indigo); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field-label { font-size: 11.5px; font-weight: 600; color: #cbd5e1; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    input[type="text"], input[type="number"], input[type="date"], input[type="email"], input[type="search"], select, textarea {
+      width: 100%; background: var(--surface3); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 7px 9px; font-size: 12.5px; font-family: inherit; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56,189,248,.16); }
+    textarea { resize: vertical; min-height: 68px; line-height: 1.45; }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      background: var(--surface3); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
+    }
+
+    /* ===== TABLES ===== */
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table.ui-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.ui-table th {
+      background: var(--surface2); color: #cbd5e1; font-weight: 700;
+      text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    table.ui-table td { padding: 7px 9px; border-bottom: 1px solid rgba(38,55,89,.55); vertical-align: middle; }
+    table.ui-table tr:last-child td { border-bottom: none; }
+    table.ui-table input.cell-inp, table.ui-table select.cell-inp { padding: 4px 6px; font-size: 12px; }
+    .text-center { text-align: center !important; }
+
+    /* Bar chart */
+    .bar-row { display: grid; grid-template-columns: 52px 1fr 95px; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 12.5px; }
+    .bar-track { height: 14px; background: var(--surface3); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--blue), var(--accent)); transition: width .3s; }
+
+    /* Panic banner */
+    .panic-bar {
+      background: linear-gradient(135deg, #162544 0%, #0e1930 100%);
+      border: 1px solid var(--border-hi); border-radius: var(--radius);
+      padding: 12px 15px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+
+    /* Absen cycle button & Level buttons */
+    .abs-cycle-btn {
+      min-width: 38px; height: 30px; border-radius: 8px; border: 1px solid transparent;
+      font-weight: 800; font-size: 12.5px; cursor: pointer; font-family: inherit;
+    }
+    .st-H { background: var(--emerald); color: #fff; border-color: #10b981; }
+    .st-S { background: var(--blue); color: #fff; border-color: #60a5fa; }
+    .st-I { background: var(--amber); color: #fff; border-color: #fbbf24; }
+    .st-A { background: var(--red); color: #fff; border-color: #f87171; }
+    .st-L { background: var(--indigo); color: #fff; border-color: #818cf8; }
+
+    .lvl-group { display: inline-flex; gap: 2px; }
+    .lvl-btn {
+      padding: 4px 6px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface3); color: var(--muted); font-size: 10.5px; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .lvl-btn.active { background: var(--blue); border-color: var(--accent); color: #fff; }
+
+    /* RPC 4-Layer Visualizer */
+    .rpc-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+    .rpc-node { background: var(--surface3); border: 1px solid var(--border-hi); border-radius: 8px; padding: 6px 10px; font-size: 11.5px; font-weight: 600; }
+    .rpc-arrow { color: var(--accent); font-weight: 800; }
+
+    /* Gemini Output Boxes */
+    .ai-box {
+      background: var(--surface3); border: 1px solid var(--border-hi);
+      border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+    }
+    .ai-box-title { font-size: 12.5px; font-weight: 800; color: var(--accent); margin-bottom: 5px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    /* Paper Preview */
+    .studio-ws { display: grid; grid-template-columns: 370px minmax(0, 1fr); gap: 14px; align-items: start; }
+    .paper-stage { background: #060b16; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; overflow-x: auto; display: flex; justify-content: center; }
+    .paper-sheet {
+      background: #fff; color: #000; font-family: var(--paper-font); font-size: 10pt; line-height: 1.38;
+      width: 100%; max-width: 210mm; padding: 18px 22px; border-radius: 2px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.5);
+    }
+    .paper-sheet.f4 { max-width: 215mm; }
+    .paper-sheet[contenteditable="true"] { outline: 3px dashed #2563eb; outline-offset: -4px; }
+    .paper-sheet .kop-grid { display: grid; grid-template-columns: 70px 1fr 70px; align-items: center; gap: 8px; padding-bottom: 7px; margin-bottom: 10px; border-bottom: 3px double #000; }
+    .paper-sheet .kop-text { text-align: center; line-height: 1.25; }
+    .paper-sheet .kop-pemda { font-size: 1.05em; font-weight: bold; }
+    .paper-sheet .kop-sekolah { font-size: 1.3em; font-weight: bold; }
+    .paper-sheet .kop-alamat { font-size: 0.84em; }
+    .paper-sheet .doc-title { text-align: center; font-weight: bold; font-size: 1.12em; text-transform: uppercase; margin: 6px 0 2px; }
+    .paper-sheet .doc-sub { text-align: center; font-size: 0.92em; margin-bottom: 10px; }
+    .paper-sheet table.p-table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 0.9em; }
+    .paper-sheet table.p-table th, .paper-sheet table.p-table td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; text-align: left; }
+    .paper-sheet table.p-table th { background: #e8eef5; font-weight: bold; }
+    .paper-sheet h4.p-sec { margin: 10px 0 4px; font-size: 0.96em; text-transform: uppercase; border-bottom: 1px solid #444; padding-bottom: 2px; }
+    .paper-sheet .ttd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; text-align: center; page-break-inside: avoid; }
+    .paper-sheet .ttd-space { height: 52px; }
+
+    /* Modal & Toast */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(5,10,22,.82); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--surface); border: 1px solid var(--border-hi); border-radius: 14px; max-width: 780px; width: 100%; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+    .modal-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+    .modal-body { font-size: 13px; color: #cbd5e1; margin-bottom: 14px; max-height: 70vh; overflow-y: auto; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+
+    .toast-wrap { position: fixed; bottom: 16px; right: 16px; z-index: 120; display: flex; flex-direction: column; gap: 7px; pointer-events: none; }
+    .toast { background: var(--surface2); color: var(--text); border: 1px solid var(--border-hi); border-left: 4px solid var(--accent); padding: 9px 13px; border-radius: 9px; font-size: 12px; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,.45); }
+    .toast.success { border-left-color: var(--emerald); }
+    .toast.warn { border-left-color: var(--amber); }
+
+    .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.3); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ZIP Packager Inspector */
+    .zip-file-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .zip-file-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      background: var(--surface3); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 12px;
+    }
+    .zip-code-preview {
+      background: #060b16; color: #e2e8f0; border: 1px solid var(--border-hi); border-radius: 8px;
+      padding: 10px; font-family: var(--font-mono); font-size: 11px; line-height: 1.45;
+      max-height: 230px; overflow: auto; white-space: pre; margin-top: 8px;
+    }
+
+    @media (max-width: 1120px) {
+      .pillar-grid, .kpi-grid-5, .grid-2, .grid-3, .grid-4, .studio-ws { grid-template-columns: 1fr; }
+    }
+
+    /* ISOLATED PRINT */
+    @media print {
+      html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+      body.printing-mode > *:not(#printArea) { display: none !important; }
+      #printArea { display: block !important; width: 100% !important; }
+      #printArea .paper-sheet { box-shadow: none !important; max-width: 100% !important; padding: 0 !important; border: none !important; }
+    }
+    #printArea { display: none; }
+  </style>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#090f1e"></head>
+<body>
+
+  <!-- SIMULASI BANNER DETEKSI IN-APP BROWSER WHATSAPP -->
+  <div id="waBanner">
+    <div><strong>📱 Dibuka di In-App Browser WhatsApp:</strong> Agar unduh PDF/Word lancar &amp; bebas blokir multi-akun Google, buka di Chrome.</div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <a class="btn btn-xs" style="background:#fff;color:#78350f;border:none;font-weight:800;" id="waIntentLink" href="#">🚀 Buka di Chrome (Android Intent)</a>
+      <button class="btn btn-xs" style="background:rgba(0,0,0,.25);color:#fff;border:none;" onclick="document.getElementById('waBanner').classList.remove('show')">Tutup ✕</button>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-logo" id="hdrLogo"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 220 220" preserveAspectRatio="xMidYMid meet"><g transform="translate(10,2.5)"><path d="M34,26 L68,12 L132,12 L166,26 L160,112 C158,154 130,180 100,196 C70,180 42,154 40,112 Z" fill="#f5d000" stroke="#b8860b" stroke-width="5"></path><path d="M40,29 L70,17 L130,17 L160,29 L158,48 L42,48 Z" fill="#008a3e" stroke="#b8860b" stroke-width="2.5"></path><text x="100" y="37" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-weight="bold" font-size="11">CERDAS BERKUALITAS</text><path d="M100,60 C89,78 90,94 100,104 C110,94 111,78 100,60 Z" fill="#e11d48" stroke="#7f1d1d" stroke-width="1.8"></path><path d="M100,116 L66,106 L64,146 L100,156 Z" fill="#111827" stroke="#f59e0b" stroke-width="3"></path><path d="M100,116 L134,106 L136,146 L100,156 Z" fill="#111827" stroke="#f59e0b" stroke-width="3"></path><path d="M18,104 C10,104 8,120 18,124 C28,154 62,182 100,202 C138,182 172,154 182,124 C192,120 190,104 182,104 C172,104 168,116 164,126 C152,152 126,170 100,180 C74,170 48,152 36,126 C32,116 28,104 18,104 Z" fill="#0057b8" stroke="#d4af37" stroke-width="3.5"></path><text x="100" y="185" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-weight="bold" font-size="14.5">SMPN 25 KERINCI</text></g></svg></div>
+      <div>
+        <div class="brand-title-row">
+          <span class="brand-title" id="hdrSchoolName">SMP NEGERI 25 KERINCI</span>
+          <span class="badge badge-accent">v8.0 • 3-Pilar + Cloud Sync + Absen Granular</span>
+          <span class="badge badge-green">⚡ Sistem Sehat (0 Fitur Lama Hilang)</span>
+        </div>
+        <div class="brand-sub" id="hdrSubInfo">INFORMATIKA • TP 2026/2027 • Semester Ganjil • KKM 70</div>
+      </div>
+    </div>
+    <div class="header-tools">
+      <button class="btn btn-sm btn-green" id="btnOpenZipPackager">📦 Download Program (.ZIP)</button>
+      <button class="btn btn-sm btn-amber" id="btnTestWa">📱 Tes Anti-Blokir WA/HP</button>
+      <select id="hdrExamSel" style="width:auto;min-width:175px;"><option value="u1">u1: Kelas 7 — PAS Informatika</option><option value="u2">u2: Kelas 8 — PAS Informatika</option><option value="u3">u3: Kelas 9 — PAS Informatika</option></select>
+      <button class="btn btn-sm btn-teal" id="btnCloudSyncNow">☁️ Sync Cloud</button>
+      <button class="btn btn-sm btn-primary" id="btnGlobalRefresh">🔄 Refresh</button>
+    </div>
+  </header>
+
+  <!-- 3 PILIHAN MENU UTAMA (PILLAR SWITCHER) -->
+  <section class="pillar-bar-wrap">
+    <div class="pillar-grid" id="pillarSwitcher">
+      <button class="pillar-card active-p1" data-pillar="p1">
+        <div class="pillar-top">
+          <span class="pillar-name">1. Program Live Score &amp; Ujian (100% Utuh)</span>
+          <span class="badge badge-green">v5.0 Utuh</span>
+        </div>
+        <div class="pillar-desc">Analitik &amp; Panic Switch, Live Score PAS, Rekap Nilai (computeServerNA_) &amp; Rapor Word, Anti-Blokir WA/HP.</div>
+      </button>
+      <button class="pillar-card" data-pillar="p2">
+        <div class="pillar-top">
+          <span class="pillar-name">2. Mengajar (Absen, Jurnal &amp; Konsultasi Gemini)</span>
+          <span class="badge badge-accent">Sync ke Pilar 1 &amp; 3</span>
+        </div>
+        <div class="pillar-desc">Daftar Hadir &amp; NH Tanggal Otomatis, Rekap Daftar Mengajar Guru, Konsultasi Solusi Data via Gemini AI.</div>
+      </button>
+      <button class="pillar-card" data-pillar="p3">
+        <div class="pillar-top">
+          <span class="pillar-name">3. Perangkat (Database BAB/CP/ATP, RPP Word &amp; Bank Soal)</span>
+          <span class="badge badge-indigo">Kelas 7, 8 &amp; 9</span>
+        </div>
+        <div class="pillar-desc">Database Buku FlipHTML5 7/8/9, Studio Modul Ajar/RPP Word 2 Logo 1:1, Bank Soal Otomatis Gemini AI.</div>
+      </button>
+    </div>
+    <div class="sync-strip">
+      <span><strong>🔗 Status Sinkronisasi Lintas 3 Pilar:</strong> Database Reaktif Terpadu (localStorage)</span>
+      <div class="sync-pills" id="syncPills">
+          <span class="badge badge-green">✓ 3 Sesi Mengajar Tersinkron ke Rekap</span>
+          <span class="badge badge-accent">📄 3 RPP Siap Cetak</span>
+          <span class="badge badge-indigo">🧠 0 Paket Bank Soal</span>
+          <span class="badge badge-teal">📚 25 BAB Database (7/8/9)</span></div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       PILAR 1: PROGRAM LIVE SCORE & UJIAN (100% UTUH)
+       ==================================================================== -->
+  <div class="pillar-pane active" id="pillar-p1">
+    <nav class="sub-tabs" data-subbar="p1">
+      <button class="sub-tab-btn active" data-sub="p1-analitik">📊 1A. Analitik &amp; Panic Switch</button>
+      <button class="sub-tab-btn" data-sub="p1-live">⚡ 1B. Live Score PAS</button>
+      <button class="sub-tab-btn" data-sub="p1-rekap">📝 1C. Rekap Nilai &amp; Rapor</button>
+      <button class="sub-tab-btn" data-sub="p1-config">🔐 1D. Anti-Blokir WA/HP &amp; Konfigurasi</button>
+    </nav>
+    <main class="app-main">
+      <!-- 1A. ANALITIK & PANIC SWITCH -->
+      <div class="sub-pane active" id="sub-p1-analitik">
+        <div class="panic-bar">
+          <div>
+            <strong style="font-size:14px;">🚨 Panic Switch Darurat — Kontrol Cepat Semua Portal</strong>
+            <div style="font-size:12px;color:var(--muted);">Kunci atau buka Portal Siswa, Wali Kelas, Rapor, dan Exambro secara instan.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-red" id="btnPanicLock">🔒 Kunci Semua Portal</button>
+            <button class="btn btn-green" id="btnPanicOpen">🔓 Buka Semua Portal</button>
+          </div>
+        </div>
+        <div class="kpi-grid-5" id="p1Kpis">
+          <div class="kpi kpi-accent"><div class="kpi-label">Total Kelas &amp; Siswa</div><div class="kpi-val">4 / 32</div><div class="kpi-sub">7A, 7B, 8A, 9A</div></div>
+          <div class="kpi kpi-green"><div class="kpi-label">Tingkat Ketuntasan</div><div class="kpi-val">88%</div><div class="kpi-sub">28 tuntas KKM 70</div></div>
+          <div class="kpi kpi-indigo"><div class="kpi-label">Rata-rata NA Global</div><div class="kpi-val">91.1</div><div class="kpi-sub">computeServerNA_</div></div>
+          <div class="kpi kpi-amber"><div class="kpi-label">Belum Ikut PAS</div><div class="kpi-val">4</div><div class="kpi-sub">Terpantau di Radar</div></div>
+          <div class="kpi kpi-red"><div class="kpi-label">Terkunci KKM</div><div class="kpi-val">4</div><div class="kpi-sub">Alpa &gt; 4 &amp; Lari &gt; 3</div></div></div>
+        <div class="grid-2">
+          <div class="card"><div class="card-header"><div class="card-title">📈 Performa Ketuntasan &amp; Rata-rata Per Kelas</div></div><div id="p1Bars"><div class="bar-row"><strong>7A</strong><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><span style="text-align:right;font-size:11.5px;">88% (Avg 91.1)</span></div><div class="bar-row"><strong>7B</strong><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><span style="text-align:right;font-size:11.5px;">88% (Avg 91.1)</span></div><div class="bar-row"><strong>8A</strong><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><span style="text-align:right;font-size:11.5px;">88% (Avg 91.1)</span></div><div class="bar-row"><strong>9A</strong><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><span style="text-align:right;font-size:11.5px;">88% (Avg 91.1)</span></div></div></div>
+          <div class="card"><div class="card-header"><div class="card-title">🏆 Top 5 Nilai Akhir Tertinggi</div></div><div class="table-wrap"><table class="ui-table"><thead><tr><th>#</th><th>Nama Siswa</th><th>Kelas</th><th>NA</th><th>Status</th></tr></thead><tbody id="p1Top5"><tr><td>1</td><td><strong>Aira Afifa Atraini</strong></td><td>7A</td><td><strong>96</strong></td><td><span class="badge badge-green">Tuntas</span></td></tr><tr><td>2</td><td><strong>Afifa Kanza Azahra</strong></td><td>7B</td><td><strong>96</strong></td><td><span class="badge badge-green">Tuntas</span></td></tr><tr><td>3</td><td><strong>Jihan Ami Lorenza</strong></td><td>8A</td><td><strong>96</strong></td><td><span class="badge badge-green">Tuntas</span></td></tr><tr><td>4</td><td><strong>Citra Lestari</strong></td><td>9A</td><td><strong>96</strong></td><td><span class="badge badge-green">Tuntas</span></td></tr><tr><td>5</td><td><strong>Ardan Kesra</strong></td><td>7A</td><td><strong>94</strong></td><td><span class="badge badge-green">Tuntas</span></td></tr></tbody></table></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div><div class="card-title">⚠️ Prioritas Remedial &amp; Terkunci KKM (Terhubung ke Konsultasi Gemini Pilar 2)</div><div class="card-desc">Klik tombol Konsultasi Gemini untuk langsung menganalisis siswa bermasalah.</div></div>
+          </div>
+          <div class="table-wrap"><table class="ui-table"><thead><tr><th>Nama Siswa</th><th>Kelas</th><th>Alpa / Lari</th><th>NA</th><th>Status</th><th>Aksi Lintas Pilar</th></tr></thead><tbody id="p1Remedial">
+          <tr><td><strong>Boby Afrian</strong></td><td>7A</td><td>A:5 / L:4</td><td><strong>69</strong></td>
+          <td><span class="badge badge-red">Kunci KKM</span></td>
+          <td><button class="btn btn-xs btn-indigo" data-jump-ai="7A-3">🤖 Konsultasi Gemini →</button></td></tr>
+          <tr><td><strong>Fhabib Gonzyegia</strong></td><td>7B</td><td>A:5 / L:4</td><td><strong>69</strong></td>
+          <td><span class="badge badge-red">Kunci KKM</span></td>
+          <td><button class="btn btn-xs btn-indigo" data-jump-ai="7B-3">🤖 Konsultasi Gemini →</button></td></tr>
+          <tr><td><strong>Ilham Saputra</strong></td><td>8A</td><td>A:5 / L:4</td><td><strong>69</strong></td>
+          <td><span class="badge badge-red">Kunci KKM</span></td>
+          <td><button class="btn btn-xs btn-indigo" data-jump-ai="8A-3">🤖 Konsultasi Gemini →</button></td></tr>
+          <tr><td><strong>Dimas Saputra</strong></td><td>9A</td><td>A:5 / L:4</td><td><strong>69</strong></td>
+          <td><span class="badge badge-red">Kunci KKM</span></td>
+          <td><button class="btn btn-xs btn-indigo" data-jump-ai="9A-3">🤖 Konsultasi Gemini →</button></td></tr></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- 1B. LIVE SCORE PAS -->
+      <div class="sub-pane" id="sub-p1-live">
+        <div class="kpi-grid-5" id="liveKpis"></div>
+        <div class="toolbar">
+          <select id="liveExamSel" style="width:auto;min-width:200px;"></select>
+          <select id="liveClassFilter" style="width:auto;"><option value="ALL">Semua Kelas</option><option value="7A">7A</option><option value="7B">7B</option><option value="8A">8A</option><option value="9A">9A</option></select>
+          <input type="search" id="liveSearch" placeholder="Cari nama siswa..." style="width:170px;">
+          <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;"><input type="checkbox" id="chkLiveAuto"> Auto-Refresh 15d</label>
+          <button class="btn btn-sm btn-amber" id="btnLiveRadar">📡 Lihat Belum Ujian</button>
+          <button class="btn btn-sm" id="btnCopyWaBelum">💬 Copy Belum Ujian (WA)</button>
+          <button class="btn btn-sm btn-green" id="btnPullLiveToRekap">⚡ Tarik ke Rekap Nilai</button>
+          <button class="btn btn-sm btn-indigo" id="btnLiveArchive">🗄️ Arsipkan Snapshot</button>
+          <label class="btn btn-sm btn-teal" style="cursor:pointer;">📥 Impor CSV <input type="file" id="csvLiveInput" accept=".csv,text/csv" hidden=""></label>
+        </div>
+        <div class="card" id="liveRadarCard" style="display:none;border-color:var(--amber);">
+          <div class="card-header"><div class="card-title">📡 Radar Siswa Belum Ikut PAS</div><button class="btn btn-xs" onclick="document.getElementById('liveRadarCard').style.display='none'">Tutup</button></div>
+          <div id="liveRadarList" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        </div>
+        <div class="card">
+          <div class="table-wrap"><table class="ui-table"><thead><tr><th>No</th><th>Kelas</th><th>Nama Siswa</th><th>Aplikasi</th><th>Skor</th><th>Status</th><th>Waktu</th></tr></thead><tbody id="liveTbody"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- 1C. REKAP NILAI & RAPOR -->
+      <div class="sub-pane" id="sub-p1-rekap">
+        <div class="toolbar" style="justify-content:space-between;">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <strong>Pilih Kelas:</strong>
+            <select id="rekapClassSel" style="width:auto;"><option value="7A">7A</option><option value="7B">7B</option><option value="8A">8A</option><option value="9A">9A</option></select>
+            <span class="badge badge-indigo">Rumus Resmi: computeServerNA_ (wNH 25 | wUB 25 | wPAS 30 | wEsai 20 | KKM <span id="rekapKkmLbl">70</span>)</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-primary" id="btnPreviewRapor">🖨️ Cetak Rapor (A4/F4)</button>
+            <button class="btn btn-sm btn-green" id="btnWordRapor">📄 Export Word (.doc)</button>
+            <button class="btn btn-sm" id="btnCsvRapor">📊 Export CSV</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table class="ui-table">
+              <thead><tr><th>No</th><th>Nama Siswa</th><th>NH Raw</th><th>UB</th><th>PAS</th><th>Esai</th><th>Cat(+2)</th><th>Lat(+2)</th><th>Tmb</th><th>S</th><th>I</th><th>A</th><th>L</th><th>Buka KKM</th><th>NA</th><th>Status</th></tr></thead>
+              <tbody id="rekapTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1D. ANTI-BLOKIR WA/HP & KONFIGURASI -->
+      <div class="sub-pane" id="sub-p1-config">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">📱 Solusi Anti-Blokir HP &amp; WhatsApp (PWA + 4-Lapis RPC)</div></div>
+            <div class="field" style="margin-bottom:8px;"><label class="field-label">URL Web App GAS (/exec)</label><input type="text" id="cfgGasUrl"></div>
+            <div class="field" style="margin-bottom:10px;"><label class="field-label">URL Domain Statis Anti-Blokir WA (Cloudflare / GitHub Pages)</label><input type="text" id="cfgPublicUrl"></div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--accent);">Perbandingan Link Lama vs Link Bersih Anti-Blokir WA:</div>
+            <div id="waLinksList" style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;"></div>
+            <div style="font-size:12px;font-weight:700;color:#cbd5e1;">Arsitektur 4-Lapis RPC Anti-Gagal:</div>
+            <div class="rpc-flow">
+              <span class="rpc-node">Lapis 1: google.script.run</span><span class="rpc-arrow">→</span>
+              <span class="rpc-node">Lapis 2: POST credentials:"omit"</span><span class="rpc-arrow">→</span>
+              <span class="rpc-node">Lapis 3: GET</span><span class="rpc-arrow">→</span>
+              <span class="rpc-node">Lapis 4: JSONP callback</span>
+            </div>
+            <div style="margin-top:12px;"><button class="btn btn-sm btn-amber" id="btnSimWaBanner">📱 Simulasikan Banner Deteksi In-App Browser WA</button></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div><div class="card-title">🏫 Identitas Sekolah &amp; Master Access Control</div><div class="card-desc">Auto-Cascade ke Kop Rapor (P1), Jurnal (P2), dan RPP (P3).</div></div>
+              <button class="btn btn-sm btn-primary" id="btnSaveMasterCfg">💾 Simpan Konfigurasi</button>
+            </div>
+            <div id="portalToggles" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;"></div>
+            <div class="grid-2">
+              <div class="field"><label class="field-label">Pemda</label><input type="text" data-cfg="pemda"></div>
+              <div class="field"><label class="field-label">Nama Sekolah</label><input type="text" data-cfg="namaSekolah"></div>
+              <div class="field"><label class="field-label">Alamat</label><input type="text" data-cfg="alamat"></div>
+              <div class="field"><label class="field-label">Email</label><input type="email" data-cfg="email"></div>
+              <div class="field"><label class="field-label">Tahun Ajaran</label><input type="text" data-cfg="tahunAjaran"></div>
+              <div class="field"><label class="field-label">Semester</label><select data-cfg="semester"><option value="Ganjil">Ganjil</option><option value="Genap">Genap</option></select></div>
+              <div class="field"><label class="field-label">KKM</label><input type="number" data-cfg="kkm"></div>
+              <div class="field"><label class="field-label">Tempat TTD</label><input type="text" data-cfg="tempatTtd"></div>
+              <div class="field"><label class="field-label">Nama Guru</label><input type="text" data-cfg="namaGuru"></div>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-amber" id="btnSimWaBanner2" onclick="document.getElementById('btnTestWa').click()">📱 Simulasikan Banner WA</button>
+              <button class="btn btn-sm btn-green" id="btnOpenZipFromCfg">📦 Unduh Bundle Deploy Lengkap (.ZIP)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></main>
+  </div>
+
+  <!-- ====================================================================
+       PILAR 2: MENGAJAR (TERHUBUNG KE PILAR 1 & 3)
+       ==================================================================== -->
+  <div class="pillar-pane" id="pillar-p2">
+    <nav class="sub-tabs" data-subbar="p2">
+      <button class="sub-tab-btn active" data-sub="p2-absen">📋 2A. Daftar Hadir &amp; Nilai Harian</button>
+      <button class="sub-tab-btn" data-sub="p2-jurnal">📅 2B. Rekap Daftar Mengajar Guru</button>
+      <button class="sub-tab-btn" data-sub="p2-gemini">🤖 2C. Konsultasi Permasalahan Data (Gemini AI)</button>
+      <button class="sub-tab-btn" data-sub="p2-matriks">📊 2D. Matriks Absen Bulanan</button>
+    </nav>
+    <main class="app-main">
+      <!-- 2A. DAFTAR HADIR & NILAI HARIAN -->
+      <div class="sub-pane active" id="sub-p2-absen">
+        <div class="card">
+          <div class="card-header">
+            <div><div class="card-title">📋 Daftar Hadir &amp; Nilai Harian (Terhubung ke Pilar 1 &amp; Database Pilar 3)</div><div class="card-desc">Tap status H/S/I/A/L untuk mengganti warna siklus dengan cepat di HP/PID.</div></div>
+            <span class="badge badge-accent" id="p2DateLbl">Hari Ini</span>
+          </div>
+          <div class="grid-4" style="margin-bottom:12px;">
+            <div class="field"><label class="field-label">Tanggal Otomatis</label><input type="date" id="p2Date"></div>
+            <div class="field"><label class="field-label">Jam Ke</label><input type="text" id="p2Jam" value="1-2 (07.30 - 08.50)"></div>
+            <div class="field"><label class="field-label">Pilih Kelas (dari Pilar 1)</label><select id="p2Class"><option value="7A">7A (Kelas 7)</option><option value="7B">7B (Kelas 7)</option><option value="8A">8A (Kelas 8)</option><option value="9A">9A (Kelas 9)</option></select></div>
+            <div class="field"><label class="field-label">Pilih BAB (Database Pilar 3)</label><select id="p2BabSel"></select></div>
+          </div>
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div class="field"><label class="field-label">Pilih Judul / TP Pertemuan</label><select id="p2JudulSel"></select></div>
+            <div style="background:var(--surface3);border:1px solid var(--border-hi);border-radius:9px;padding:10px;" id="p2CpAtpPreview"></div>
+          </div>
+
+          <div class="toolbar" style="justify-content:space-between;background:var(--surface3);padding:8px 10px;border-radius:9px;border:1px solid var(--border);margin-bottom:10px;">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;" id="p2LiveCounters">
+              <span class="badge badge-muted">Memuat counter...</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <span class="badge badge-accent" id="p2EditBadge">Mode: Sesi Baru</span>
+              <button class="btn btn-xs btn-green" id="btnP2AllHadir">✅ Hadir Semua</button>
+              <button class="btn btn-xs btn-amber" id="btnP2CopyWaAbsen">💬 Salin Rekap WA</button>
+            </div>
+          </div>
+          <div class="table-wrap" style="margin-bottom:12px;">
+            <table class="ui-table">
+              <thead><tr><th>No</th><th>Nama Siswa</th><th>Absen (Tap)</th><th>NH (0-100)</th><th>Level</th><th>Permasalahan Siswa</th><th>Saran Penanganan</th></tr></thead>
+              <tbody id="p2StudentTbody"></tbody>
+            </table>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div class="field"><label class="field-label">Permasalahan Umum Kelas</label><textarea id="p2MasalahKelas" placeholder="Catat kendala umum selama KBM..."></textarea></div>
+            <div class="field"><label class="field-label">Saran &amp; Tindak Lanjut Kelas</label><textarea id="p2SaranKelas" placeholder="Rencana perbaikan pertemuan berikutnya..."></textarea></div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer;">
+              <input type="checkbox" id="chkP2Sync" checked="">
+              <strong>✅ Sinkronkan Absen (S/I/A/L) &amp; Nilai Harian (NH) ke Rekap Nilai Pilar 1</strong>
+            </label>
+            <button class="btn btn-green" id="btnSaveP2Session">💾 Simpan Sesi Mengajar &amp; Sinkronkan</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2B. REKAP DAFTAR MENGAJAR GURU -->
+      <div class="sub-pane" id="sub-p2-jurnal">
+        <div class="toolbar" style="justify-content:space-between;">
+          <strong>📅 Riwayat Daftar Mengajar Guru (Jurnal KBM)</strong>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-green" id="btnWordJurnal">📄 Export Word (.doc) Daftar Mengajar</button>
+            <button class="btn btn-sm btn-primary" id="btnPrintJurnal">🖨️ Cetak A4/F4</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table class="ui-table">
+              <thead><tr><th>No</th><th>Tanggal</th><th>Kelas</th><th>BAB &amp; Judul/TP</th><th>Absen</th><th>Rata NH</th><th>Permasalahan &amp; Saran</th><th>Aksi</th></tr></thead>
+              <tbody id="p2JurnalTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2C. KONSULTASI PERMASALAHAN DATA (GEMINI AI) -->
+      <div class="sub-pane" id="sub-p2-gemini">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">🤖 Konsultasi Permasalahan Data (Gemini AI)</div></div>
+            <div class="grid-2" style="margin-bottom:10px;">
+              <div class="field"><label class="field-label">Mode Konsultasi</label><select id="aiConsultMode"><option value="siswa">Per Siswa</option><option value="kelas">Ringkasan 1 Kelas</option></select></div>
+              <div class="field"><label class="field-label">Pilih Target Siswa / Kelas</label><select id="aiConsultTarget"></select></div>
+            </div>
+            <div class="ai-box" id="aiCrossDataSummary"></div>
+            <div class="field" style="margin-bottom:10px;"><label class="field-label">Catatan Tambahan Guru (Opsional)</label><textarea id="aiTeacherNote" placeholder="Misal: Siswa sering mengantuk di jam terakhir atau kurang percaya diri saat praktik..."></textarea></div>
+            <button class="btn btn-indigo" id="btnAskGeminiConsult" style="width:100%;">✨ Minta Solusi &amp; Analisis Gemini AI</button>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title">💡 Hasil Analisis &amp; Solusi Gemini AI</div><span class="badge badge-accent" id="aiConsultSource">Siap</span></div>
+            <div id="aiConsultResult">
+              <p style="color:var(--muted);">Pilih siswa atau kelas di sebelah kiri, lalu klik <strong>Minta Solusi &amp; Analisis Gemini AI</strong> untuk mendapatkan diagnosis, strategi diferensiasi, tugas remedial, saran RPP, dan draf pesan WA.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2D. MATRIKS ABSENSI BULANAN -->
+      <div class="sub-pane" id="sub-p2-matriks">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📊 Matriks Kehadiran Bulanan (Log Granular)</div>
+              <div class="card-desc">Rekap otomatis dari seluruh sesi mengajar yang tersimpan.</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <select id="matriksClassSel" style="width:auto;"><option value="7A">7A</option><option value="7B">7B</option><option value="8A">8A</option><option value="9A">9A</option></select>
+              <input type="month" id="matriksMonthSel" style="width:auto;">
+              <button class="btn btn-sm btn-green" id="btnCopyWaMatriks">💬 Salin Ringkasan WA</button>
+            </div>
+          </div>
+          <div class="table-wrap" id="p2MatriksHost"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ====================================================================
+       PILAR 3: PERANGKAT AJAR & BANK SOAL GEMINI
+       ==================================================================== -->
+  <div class="pillar-pane" id="pillar-p3">
+    <nav class="sub-tabs" data-subbar="p3">
+      <button class="sub-tab-btn active" data-sub="p3-db">📚 3A. Database Judul (BAB, CP &amp; ATP 7/8/9)</button>
+      <button class="sub-tab-btn" data-sub="p3-rpp">📄 3B. Studio Modul Ajar / RPP (Word)</button>
+      <button class="sub-tab-btn" data-sub="p3-soal">🧠 3C. Bank Soal Gemini (Buku Modul 7/8/9)</button>
+    </nav>
+    <main class="app-main">
+      <!-- 3A. DATABASE JUDUL -->
+      <div class="sub-pane active" id="sub-p3-db">
+        <div class="toolbar" style="justify-content:space-between;">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select id="dbGradeFilter" style="width:auto;"><option value="7">Kelas 7 (BAB 1–8)</option><option value="8">Kelas 8 (BAB 1–8)</option><option value="9">Kelas 9 (BAB 1–9)</option></select>
+            <a class="btn btn-sm btn-accent" id="dbFlipBtn" href="https://online.fliphtml5.com/mwla/cqes/#p=1" target="_blank" rel="noopener">📖 Buka Buku Modul FlipHTML5</a>
+          </div>
+          <button class="btn btn-sm btn-green" id="btnAddDb">+ Tambah BAB / CP / ATP</button>
+        </div>
+        <div id="dbCardsHost"></div>
+      </div>
+
+      <!-- 3B. STUDIO MODUL AJAR / RPP -->
+      <div class="sub-pane" id="sub-p3-rpp">
+        <div class="toolbar" style="justify-content:space-between;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <select id="rppGradeSel" style="width:auto;"><option value="7">Kelas 7</option><option value="8">Kelas 8</option><option value="9">Kelas 9</option></select>
+            <select id="rppDocType" style="width:auto;">
+              <option value="rpp">Modul Ajar / RPP Deep Learning</option>
+              <option value="cp">Capaian Pembelajaran (CP)</option>
+              <option value="atp">Alur Tujuan Pembelajaran (ATP)</option>
+              <option value="prosem">Program Semester (Prosem)</option>
+              <option value="prota">Program Tahunan (Prota)</option>
+              <option value="kktp">KKTP (Auto-KKM)</option>
+            </select>
+            <select id="rppBabSel" style="width:auto;max-width:240px;"></select>
+            <select id="rppPaperSel" style="width:auto;"><option value="a4">A4</option><option value="f4">F4</option></select>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-sm" id="btnRppInline">✏️ Edit di Kertas</button>
+            <button class="btn btn-sm btn-amber" id="btnRppResetAuto">↺ Reset ke Auto</button>
+            <button class="btn btn-sm btn-primary" id="btnRppPrint">🖨️ Cetak / PDF</button>
+            <button class="btn btn-sm btn-green" id="btnRppWord">📄 Export Word (.doc)</button>
+          </div>
+        </div>
+        <div class="studio-ws">
+          <div class="card">
+            <div class="card-header"><div class="card-title">✏️ Editor Auto-Update &amp; Override</div><span class="badge badge-green" id="rppModeBadge">AUTO</span></div>
+            <div class="field" style="margin-bottom:8px;"><label class="field-label">Judul Pertemuan / Topik</label><input type="text" id="rppTopik"></div>
+            <div class="field" style="margin-bottom:8px;"><label class="field-label">Tujuan Pembelajaran (TP)</label><textarea id="rppTp"></textarea></div>
+            <div class="field" style="margin-bottom:8px;"><label class="field-label">Kegiatan Inti (Deep Learning)</label><textarea id="rppInti" style="min-height:95px;"></textarea></div>
+            <div class="field"><label class="field-label">Catatan Permasalahan &amp; Saran (Auto dari Pilar 2)</label><textarea id="rppRefleksi"></textarea></div>
+          </div>
+          <div class="paper-stage"><div id="rppPaperHost" style="width:100%;display:flex;justify-content:center;"></div></div>
+        </div>
+      </div>
+
+      <!-- 3C. BANK SOAL GEMINI -->
+      <div class="sub-pane" id="sub-p3-soal">
+        <div class="card">
+          <div class="card-header"><div class="card-title">🧠 Bank Soal Otomatis Gemini AI (Berbasis Buku Modul Kelas 7, 8 &amp; 9)</div><a class="btn btn-xs btn-accent" id="soalFlipLink" href="#" target="_blank" rel="noopener">📖 Buku Modul</a></div>
+          <div class="grid-4" style="margin-bottom:10px;">
+            <div class="field"><label class="field-label">Jenjang</label><select id="soalGrade"><option value="7">Kelas 7</option><option value="8">Kelas 8</option><option value="9">Kelas 9</option></select></div>
+            <div class="field"><label class="field-label">BAB &amp; TP</label><select id="soalBabSel"></select></div>
+            <div class="field"><label class="field-label">Jumlah PG / Esai</label><div style="display:flex;gap:5px;"><select id="soalPgCount"><option value="5">5 PG</option><option value="10">10 PG</option></select><select id="soalEsaiCount"><option value="2">2 Esai</option><option value="3">3 Esai</option></select></div></div>
+            <div class="field"><label class="field-label">Level Kognitif</label><select id="soalLevel"><option value="Campuran C2–C6">Campuran C2–C6</option><option value="Fokus HOTS C4–C6">Fokus HOTS C4–C6</option><option value="Remedial Dasar C1–C3">Remedial Dasar C1–C3</option></select></div>
+          </div>
+          <div class="field" style="margin-bottom:10px;"><label class="field-label">Tempel Kutipan / Ringkasan Halaman Buku Modul (Opsional)</label><textarea id="soalExcerpt" placeholder="Tempel teks tambahan dari FlipHTML5 jika ingin soal lebih spesifik..."></textarea></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-indigo" id="btnGenSoal">✨ Generate Bank Soal via Gemini AI</button>
+            <button class="btn btn-green" id="btnWordSoal" disabled="">📄 Export Word (.doc) Naskah + Kisi + Kunci</button>
+            <button class="btn btn-primary" id="btnPrintSoal" disabled="">🖨️ Cetak Naskah Soal</button>
+            <button class="btn btn-teal" id="btnPushSoalToP1" disabled="">🚀 Daftarkan Paket Ujian ke Live Score Pilar 1</button>
+          </div>
+        </div>
+        <div id="soalResultHost"></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="printArea"></div>
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-title" id="modalTitle">📦 Paket Program Lengkap (.ZIP) — Siap Deploy</div><div class="modal-body" id="modalBody"></div><div class="modal-actions" id="modalActions"><button class="btn ">Tutup</button><button class="btn btn-green">⬇️ Unduh Program Lengkap (.ZIP)</button></div></div></div>
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const DEPLOY_CFG = window.__PORTAL_DEPLOY_CFG__ || {};
+      const STORAGE_KEY = 'SMPN25_PORTAL_V70_STATE';
+      const GEMINI_API_KEY = DEPLOY_CFG.geminiKey || '';
+      const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${GEMINI_API_KEY}`;
+
+      /* =====================================================================
+         DUAL LOGO SVG 1:1 (viewBox="0 0 220 220")
+         ===================================================================== */
+      function getTutWuriSvg(sz) {
+        sz = sz || 66;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${sz}" height="${sz}" viewBox="0 0 220 220" preserveAspectRatio="xMidYMid meet"><polygon points="110,10 208,81 171,198 49,198 12,81" fill="#f4c430" stroke="#b8860b" stroke-width="2"/><polygon points="110,17 201,83 166,192 54,192 19,83" fill="#ffffff"/><polygon points="110,23 195,85 162,186 58,186 25,85" fill="#1b6ec2"/><text x="110" y="52" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-weight="bold" font-size="13.5">TUT WURI</text><g fill="#ffffff" stroke="#e5a912" stroke-width="1.4"><path d="M94,122 C74,104 54,84 44,68 C58,76 78,94 96,116 Z"/><path d="M92,127 C68,112 46,96 36,84 C52,90 74,106 94,122 Z"/><path d="M90,132 C64,122 42,110 34,100 C50,104 72,118 92,128 Z"/><path d="M126,122 C146,104 166,84 176,68 C162,76 142,94 124,116 Z"/><path d="M128,127 C152,112 174,96 184,84 C168,90 146,106 126,122 Z"/><path d="M130,132 C156,122 178,110 186,100 C170,104 148,118 128,128 Z"/></g><path d="M110,56 C100,70 101,84 110,92 C119,84 120,70 110,56 Z" fill="#e11d48" stroke="#f59e0b" stroke-width="1.2"/><path d="M96,95 L124,95 L129,102 L119,106 L117,122 L103,122 L101,106 L91,102 Z" fill="#f5c518" stroke="#92400e" stroke-width="1.4"/><path d="M110,124 L74,116 L72,149 L110,157 Z" fill="#ffffff" stroke="#e5a912" stroke-width="1.8"/><path d="M110,124 L146,116 L148,149 L110,157 Z" fill="#ffffff" stroke="#e5a912" stroke-width="1.8"/><text x="110" y="176" text-anchor="middle" fill="#f4c430" font-family="Arial,sans-serif" font-weight="bold" font-size="12.5">HANDAYANI</text></svg>`;
+      }
+      function getSmpn25Svg(sz) {
+        sz = sz || 66;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${sz}" height="${sz}" viewBox="0 0 220 220" preserveAspectRatio="xMidYMid meet"><g transform="translate(10,2.5)"><path d="M34,26 L68,12 L132,12 L166,26 L160,112 C158,154 130,180 100,196 C70,180 42,154 40,112 Z" fill="#f5d000" stroke="#b8860b" stroke-width="5"/><path d="M40,29 L70,17 L130,17 L160,29 L158,48 L42,48 Z" fill="#008a3e" stroke="#b8860b" stroke-width="2.5"/><text x="100" y="37" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-weight="bold" font-size="11">CERDAS BERKUALITAS</text><path d="M100,60 C89,78 90,94 100,104 C110,94 111,78 100,60 Z" fill="#e11d48" stroke="#7f1d1d" stroke-width="1.8"/><path d="M100,116 L66,106 L64,146 L100,156 Z" fill="#111827" stroke="#f59e0b" stroke-width="3"/><path d="M100,116 L134,106 L136,146 L100,156 Z" fill="#111827" stroke="#f59e0b" stroke-width="3"/><path d="M18,104 C10,104 8,120 18,124 C28,154 62,182 100,202 C138,182 172,154 182,124 C192,120 190,104 182,104 C172,104 168,116 164,126 C152,152 126,170 100,180 C74,170 48,152 36,126 C32,116 28,104 18,104 Z" fill="#0057b8" stroke="#d4af37" stroke-width="3.5"/><text x="100" y="185" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-weight="bold" font-size="14.5">SMPN 25 KERINCI</text></g></svg>`;
+      }
+
+      /* =====================================================================
+         RUMUS RESMI computeServerNA_
+         ===================================================================== */
+      function computeServerNA_(s, w) {
+        const nhArr = String(s.nh || '').split(',').map(x => parseFloat(x.trim())).filter(n => !isNaN(n));
+        const nhAvg = nhArr.length ? nhArr.reduce((a, b) => a + b, 0) / nhArr.length : null;
+        const ub = s.ub !== '' && s.ub != null && !isNaN(parseFloat(s.ub)) ? parseFloat(s.ub) : null;
+        const pas = s.pas !== '' && s.pas != null && !isNaN(parseFloat(s.pas)) ? parseFloat(s.pas) : null;
+        const esai = s.esai !== '' && s.esai != null && !isNaN(parseFloat(s.esai)) ? parseFloat(s.esai) : null;
+        let num = 0, den = 0;
+        [{ v: nhAvg, bw: Number(w.wNh) }, { v: ub, bw: Number(w.wUb) }, { v: pas, bw: Number(w.wPas) }, { v: esai, bw: Number(w.wEsai) }]
+          .forEach(c => { if (c.v !== null) { num += c.v * c.bw; den += c.bw; } });
+        const nilaiPersentase = den > 0 ? (w.propMode ? num / den : num / 100) : 0;
+        const al = Number(s.al) || 0, lr = Number(s.lr) || 0;
+        const penalti = (al * Number(w.penA)) + (lr * Number(w.penL));
+        const bonusBuku = (s.bukuCat ? 2 : 0) + (s.bukuLat ? 2 : 0);
+        const tmbTotal = (Number(s.tmb) || 0) + bonusBuku;
+        const sebelumCap = Number(w.minBase) + nilaiPersentase - penalti;
+        const capped = Math.min(Number(w.maxBase), sebelumCap);
+        const rawNa = Math.min(100, Math.max(0, capped + tmbTotal));
+        const kkm = Number(w.kkm) || 70;
+        const lockTriggered = (al > 4) && (lr > 3);
+        const finalNa = (lockTriggered && !s.kkmUnlocked) ? Math.min(rawNa, kkm - 1) : rawNa;
+        return { na: Math.round(finalNa * 10) / 10, locked: lockTriggered && !s.kkmUnlocked, tuntas: finalNa >= kkm };
+      }
+
+      /* =====================================================================
+         DATABASE KURIKULUM 7 (BAB 1-8), 8 (BAB 1-8), 9 (BAB 1-9)
+         ===================================================================== */
+      const FLIP_LINKS = {
+        '7': 'https://online.fliphtml5.com/mwla/cqes/#p=1',
+        '8': 'https://online.fliphtml5.com/mwla/abpg/',
+        '9': ''
+      };
+
+      function buildDefaultDb() {
+        const b7 = [
+          ['Informatika & Keterampilan Generik', 'Pengantar', 'Memahami ruang lingkup Informatika dan kerja kolaboratif.', 'INF-7.1', ['Informatika untuk Pelajar SMP', 'Keterampilan Generik & Kolaborasi']],
+          ['Berpikir Komputasional', 'BK', 'Menerapkan algoritma, pola, optimasi penjadwalan, dan struktur data list.', 'BK-7.2', ['Algoritma & Pengenalan Pola', 'Optimasi Penjadwalan & List']],
+          ['Teknologi Informasi & Komunikasi', 'TIK', 'Memanfaatkan GUI, folder/file, peramban, surel, dan aplikasi perkantoran.', 'TIK-7.3', ['Pengelolaan Folder/File & GUI', 'Peramban, Surel & Perkantoran']],
+          ['Sistem Komputer', 'SK', 'Mendeskripsikan perangkat keras, perangkat lunak, dan bilangan biner.', 'SK-7.4', ['Hardware (Input-Process-Output)', 'Software & Sistem Bilangan Biner']],
+          ['Jaringan Komputer & Internet', 'JKI', 'Memahami LAN/Internet, tethering aman, dan enkripsi sederhana.', 'JKI-7.5', ['Pengantar LAN & Internet', 'Keamanan Koneksi & Enkripsi']],
+          ['Analisis Data', 'AD', 'Mengolah data tabel menggunakan Spreadsheet (SUM, AVERAGE, IF, Grafik).', 'AD-7.6', ['Pengolahan Data Dasar Spreadsheet', 'Sort, Filter & Visualisasi Grafik']],
+          ['Algoritma & Pemrograman', 'AP', 'Membuat program visual Scratch dengan kontrol, percabangan, dan perulangan.', 'AP-7.7', ['Pemrograman Visual Scratch', 'Proyek Mini Animasi Interaktif']],
+          ['Dampak Sosial Informatika', 'DSI', 'Menjaga privasi data pribadi, literasi hoaks, dan etika media sosial.', 'DSI-7.8', ['Dampak Media Sosial & Privasi', 'Anti-Hoaks & Cyberbullying']]
+        ];
+        const b8 = [
+          ['Informatika & Pembelajarannya', 'Pengantar', 'Merefleksikan materi Kelas VII dan menyusun jurnal belajar Kelas VIII.', 'IP-8.1', ['Kilas Balik Informatika VII', 'Perencanaan Jurnal Belajar VIII']],
+          ['Berpikir Komputasional', 'BK', 'Menerapkan fungsi, himpunan, sistem bilangan, dan struktur data stack.', 'BK-8.2', ['Fungsi & Himpunan', 'Konversi Bilangan & Struktur Stack']],
+          ['Teknologi Informasi & Komunikasi', 'TIK', 'Mengintegrasikan konten antar-aplikasi perkantoran & laboratorium maya.', 'TIK-8.3', ['Integrasi Konten Antar-Aplikasi', 'Eksplorasi Laboratorium Maya']],
+          ['Sistem Komputer', 'SK', 'Memahami pengalamatan memori heksadesimal, CPU, dan gerbang logika.', 'SK-8.4', ['Memori Heksadesimal & Siklus CPU', 'Gerbang Logika Dasar (AND, OR, NOT)']],
+          ['Jaringan Komputer & Internet', 'JKI', 'Memahami paket data, routing dasar, dan keamanan internet (2FA/Phishing).', 'JKI-8.5', ['Paket Data & Routing Dasar', 'Keamanan Akun (2FA & Anti-Phishing)']],
+          ['Analisis Data', 'AD', 'Menggunakan VLOOKUP, HLOOKUP, SUMIF, COUNTIF & grafik lanjut.', 'AD-8.6', ['Pencarian Data VLOOKUP/HLOOKUP', 'Peringkasan SUMIF/COUNTIF']],
+          ['Algoritma & Pemrograman', 'AP', 'Mengembangkan program modular Scratch/Blockly dengan variabel & loop.', 'AP-8.7', ['Scratch Lanjutan & Blockly', 'Variabel, Kondisi Majemuk & Modular']],
+          ['Dampak Sosial Informatika', 'DSI', 'Mengkaji kritis informasi medsos, hak cipta, dan kampanye anti-bullying.', 'DSI-8.8', ['Kajian Kritis Hoaks & Lisensi', 'Etika Digital & Anti-Cyberbullying']]
+        ];
+        const b9 = [
+          ['Informatika SMP & Portofolio', 'Pengantar', 'Menyusun portofolio digital kompetensi Fase D (CP 046/2025).', 'INF-9.1', ['Refleksi Fase D', 'Perancangan Portofolio Digital']],
+          ['Berpikir Komputasional (Tree & Graph)', 'BK', 'Memodelkan persoalan menggunakan struktur data Tree dan Graph.', 'BK-9.2', ['Struktur Data Tree', 'Struktur Data Graph & Optimasi']],
+          ['Integrasi Konten, Blog & Vlog', 'TIK', 'Mempublikasikan karya edukatif melalui Blog dan Vlog secara etis.', 'TIK-9.3', ['Pengelolaan Blog Edukatif', 'Produksi Vlog Pembelajaran']],
+          ['Sistem Komputer & Troubleshooting', 'SK', 'Menganalisis kinerja komputer dan troubleshooting dasar lab.', 'SK-9.4', ['Arsitektur & Memori Modern', 'Troubleshooting Hardware/Software']],
+          ['Jaringan & Keamanan Siber', 'JKI', 'Mengidentifikasi ancaman malware, rekayasa sosial, dan enkripsi.', 'JKI-9.5', ['Ancaman Siber & Malware', 'Pengamanan Jaringan Dasar']],
+          ['Analisis Data & Dasbor Lanjut', 'AD', 'Mengolah dataset multivariabel dan menyajikan dasbor grafik.', 'AD-9.6', ['Pembersihan Dataset', 'Dasbor Visualisasi Data']],
+          ['Algoritma & Pemrograman Modular', 'AP', 'Menerapkan fungsi/prosedur dan transisi blok ke pemrograman teks.', 'AP-9.7', ['Modularisasi Fungsi/Prosedur', 'Transisi Blok ke Teks']],
+          ['Dampak Sosial & Literasi AI', 'DSI', 'Memahami prinsip dasar AI, bias, dan etika penggunaan AI.', 'DSI-9.8', ['Pengantar Kecerdasan Artifisial', 'Etika & Bias Penggunaan AI']],
+          ['Praktik Lintas Bidang (Proyek Akhir)', 'PLB', 'Merancang dan memamerkan proyek akhir artefak komputasional / IoT.', 'PLB-9.9', ['Perancangan Proyek Akhir / IoT', 'Pameran & Dokumentasi Karya']]
+        ];
+        const mapArr = (arr, g) => arr.map((x, i) => ({ id: `${g}-${i + 1}`, grade: g, bab: i + 1, namaBab: x[0], elemen: x[1], cp: x[2], atpCode: x[3], juduls: x[4] }));
+        return [...mapArr(b7, '7'), ...mapArr(b8, '8'), ...mapArr(b9, '9')];
+      }
+
+      function mkClassStudents(kls, names) {
+        return names.map((nama, i) => ({
+          id: `${kls}-${i + 1}`, nama,
+          nh: i === 2 ? '58, 62' : (i === 5 ? '68, 70' : '80, 86'),
+          ub: i === 2 ? 56 : (i === 5 ? 66 : 82),
+          pas: i === 6 ? '' : (i === 2 ? 54 : (i === 5 ? 65 : 86)),
+          esai: i === 2 ? 60 : 84,
+          bukuCat: i !== 2, bukuLat: i !== 2, tmb: i === 0 ? 2 : 0,
+          s: 0, i: 0, al: i === 2 ? 5 : 0, lr: i === 2 ? 4 : 0,
+          kkmUnlocked: false, syncedFromP2: false
+        }));
+      }
+
+      function todayISO() {
+        const d = new Date(), p = n => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+      }
+
+      function buildDefaultState() {
+        const classes = {
+          '7A': mkClassStudents('7A', ['Aira Afifa Atraini', 'Ardan Kesra', 'Boby Afrian', 'Caca Bela', 'Fadila Natasya', 'Rizki Agustian', 'Sultan Aufa', 'Khanza Valensia']),
+          '7B': mkClassStudents('7B', ['Afifa Kanza Azahra', 'Bilki Alfarizi', 'Fhabib Gonzyegia', 'Dzaki Erlangga', 'Keyza Alsira', 'Adelia Novita', 'Anisa Oca Putri', 'Muhammad Dezan']),
+          '8A': mkClassStudents('8A', ['Jihan Ami Lorenza', 'Aditya Pauzi', 'Ilham Saputra', 'Daffa Rahman', 'Naura Fania Citra', 'Raffi Ahmad', 'Rifka Herdiyal', 'Halvito Ralyanis']),
+          '9A': mkClassStudents('9A', ['Citra Lestari', 'Aulia Rahmadani', 'Dimas Saputra', 'Bagas Pratama', 'Eka Putri Wulandari', 'Fajar Hidayat', 'Gita Permata', 'Hendra Wijaya'])
+        };
+        return {
+          cfg: {
+            pemda: 'PEMERINTAH KABUPATEN KERINCI',
+            namaSekolah: 'SMP NEGERI 25 KERINCI',
+            alamat: 'Jalan Lintas Pelompek, Kecamatan Gunung Tujuh, Kode Pos 37163',
+            email: 'smpnegeri25kerinci@gmail.com',
+            tempatTtd: 'Pelompek',
+            mapel: 'INFORMATIKA',
+            tahunAjaran: '2026/2027',
+            semester: 'Ganjil',
+            kkm: 70,
+            namaGuru: 'EFNIKO SUPRATAMA, S.Kom., Gr.',
+            nipGuru: '19910408 202521 1 050',
+            namaKepsek: 'DIRMAN, S.Ag., M.Pd.I',
+            nipKepsek: '19750402 200701 1 007',
+            gasUrl: DEPLOY_CFG.gasUrl || 'https://script.google.com/macros/s/AKfycbwwHsMKVQVAE8_-fEqiLQqtOuZH7YzXGh3kWr0qNMhc0BU7fzbYv_CEVkVgq5SJ4t1Y/exec',
+            publicUrl: DEPLOY_CFG.publicUrl || 'https://portal-smpn25-kerinci.pages.dev'
+          },
+          portals: { siswa: true, walikelas: true, rapor: true, ujian: true },
+          weights: { wNh: 25, wUb: 25, wPas: 30, wEsai: 20, propMode: true, minBase: 50, maxBase: 90, kkm: 70, he: 14, penA: 2, penL: 3 },
+          exams: [
+            { id: 'u1', label: 'u1: Kelas 7 — PAS Informatika', grade: '7' },
+            { id: 'u2', label: 'u2: Kelas 8 — PAS Informatika', grade: '8' },
+            { id: 'u3', label: 'u3: Kelas 9 — PAS Informatika', grade: '9' }
+          ],
+          classes,
+          liveRows: [
+            { examId: 'u1', kelas: '7A', nama: 'Aira Afifa Atraini', app: 'Exambro', skor: 90, waktu: '08:40' },
+            { examId: 'u1', kelas: '7A', nama: 'Ardan Kesra', app: 'Exambro', skor: 86, waktu: '08:43' },
+            { examId: 'u1', kelas: '7A', nama: 'Boby Afrian', app: 'Chrome', skor: 54, waktu: '08:50' },
+            { examId: 'u1', kelas: '7B', nama: 'Afifa Kanza Azahra', app: 'Exambro', skor: 92, waktu: '09:05' },
+            { examId: 'u1', kelas: '7B', nama: 'Dzaki Erlangga', app: 'Exambro', skor: 88, waktu: '09:11' },
+            { examId: 'u2', kelas: '8A', nama: 'Jihan Ami Lorenza', app: 'Exambro', skor: 94, waktu: '10:04' },
+            { examId: 'u2', kelas: '8A', nama: 'Ilham Saputra', app: 'Chrome', skor: 54, waktu: '10:15' },
+            { examId: 'u3', kelas: '9A', nama: 'Citra Lestari', app: 'Exambro', skor: 92, waktu: '11:08' },
+            { examId: 'u3', kelas: '9A', nama: 'Aulia Rahmadani', app: 'Exambro', skor: 88, waktu: '11:12' }
+          ],
+          liveArchives: [],
+          dbTitles: buildDefaultDb(),
+          sessions: [
+            { id: 'SES-1', date: '2026-12-10', jam: '1-2', kelas: '7A', grade: '7', bab: 6, namaBab: 'Analisis Data', judul: 'Pengolahan Data Dasar Spreadsheet', cp: 'Mengolah data tabel menggunakan Spreadsheet.', atpCode: 'AD-7.6', absSum: 'H:7 A:1', avgNh: '80.5', masalah: 'Boby Afrian alpa; Rizki keliru rumus IF.', saran: 'Tutor sebaya saat praktik & koordinasi wali kelas.', synced: true },
+            { id: 'SES-2', date: '2026-12-14', jam: '3-4', kelas: '8A', grade: '8', bab: 4, namaBab: 'Sistem Komputer', judul: 'Gerbang Logika Dasar (AND, OR, NOT)', cp: 'Memahami pengalamatan memori & gerbang logika.', atpCode: 'SK-8.4', absSum: 'H:7 I:1', avgNh: '82.0', masalah: 'Ilham Saputra masih tertukar tabel kebenaran AND/OR.', saran: 'Gunakan analogi saklar seri & paralel.', synced: true },
+            { id: 'SES-3', date: '2026-12-16', jam: '5-6', kelas: '9A', grade: '9', bab: 8, namaBab: 'Dampak Sosial & Literasi AI', judul: 'Etika & Bias Penggunaan AI', cp: 'Memahami prinsip dasar AI & etika penggunaannya.', atpCode: 'DSI-9.8', absSum: 'H:8', avgNh: '85.2', masalah: 'Dimas Saputra kurang aktif saat diskusi kelompok.', saran: 'Terapkan metode Think-Pair-Share.', synced: true }
+          ],
+          rppOverrides: {},
+          bankSoalPacks: []
+        };
+      }
+
+      /* =====================================================================
+         STATE & UTILS
+         ===================================================================== */
+      let state = loadState();
+      let activePillar = 'p1';
+      let activeSub = { p1: 'p1-analitik', p2: 'p2-absen', p3: 'p3-db' };
+      let p2Draft = [];
+      let rppInline = false;
+      let currentSoalData = null;
+      let liveTimer = null;
+      let logoPngCache = { left: '', right: '' };
+
+      const PENDING_SYNC_KEY = 'SMPN25_PORTAL_V80_PENDING';
+      let cloudSyncTimer = null;
+      let cloudSyncStatus = 'Lokal';
+      let editingSessionId = null;
+
+      function loadState() {
+        try { const r = localStorage.getItem(STORAGE_KEY); if (r) return Object.assign(buildDefaultState(), JSON.parse(r)); } catch (e) {}
+        return buildDefaultState();
+      }
+      function saveState(silent) {
+        state.updatedAt = new Date().toISOString();
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); if (!silent) toast('Tersimpan lokal & dijadwalkan sync cloud.', 'success'); } catch (e) {}
+        scheduleCloudSync_();
+        renderSyncStrip();
+      }
+      function scheduleCloudSync_() {
+        try { localStorage.setItem(PENDING_SYNC_KEY, '1'); } catch (e) {}
+        cloudSyncStatus = navigator.onLine ? 'Menunggu Sync...' : 'Offline (Antre)';
+        clearTimeout(cloudSyncTimer);
+        cloudSyncTimer = setTimeout(() => pushCloudState_(true), 2000);
+      }
+      async function pushCloudState_(silent) {
+        if (!state.cfg || !state.cfg.gasUrl) return false;
+        if (!navigator.onLine) { cloudSyncStatus = 'Offline (Antre)'; renderSyncStrip(); return false; }
+        cloudSyncStatus = 'Menyinkronkan...'; renderSyncStrip();
+        const res = await callGasRpc_('saveState', { state });
+        if (res && res.ok) {
+          try { localStorage.removeItem(PENDING_SYNC_KEY); } catch (e) {}
+          cloudSyncStatus = 'Cloud Tersinkron ✓';
+          if (!silent) toast('Data berhasil disinkronkan ke Google Sheets!', 'success');
+          renderSyncStrip(); return true;
+        }
+        cloudSyncStatus = 'Gagal Sync (Coba Lagi)';
+        if (!silent) toast('Gagal sync ke server GAS. Data tetap aman di lokal.', 'warn');
+        renderSyncStrip(); return false;
+      }
+      async function pullCloudState_(silent) {
+        if (!navigator.onLine || !state.cfg || !state.cfg.gasUrl) return false;
+        const res = await callGasRpc_('getState', {});
+        if (res && res.ok && res.state) {
+          const remoteTs = new Date(res.state.updatedAt || 0).getTime();
+          const localTs = new Date(state.updatedAt || 0).getTime();
+          const hasPending = !!localStorage.getItem(PENDING_SYNC_KEY);
+          if (remoteTs > localTs && !hasPending) {
+            state = Object.assign(buildDefaultState(), res.state);
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            cloudSyncStatus = 'Cloud Dimuat ✓';
+            if (!silent) toast('Data terbaru dari Google Sheets berhasil dimuat!', 'success');
+            refreshActiveTab(); return true;
+          } else if (hasPending) { await pushCloudState_(true); }
+          else { cloudSyncStatus = 'Cloud Tersinkron ✓'; renderSyncStrip(); }
+        }
+        return false;
+      }
+      window.addEventListener('online', () => { if (localStorage.getItem(PENDING_SYNC_KEY)) pushCloudState_(false); });
+      function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+      function toast(msg, type) {
+        const w = document.getElementById('toastWrap'), el = document.createElement('div');
+        el.className = 'toast' + (type ? ' ' + type : ''); el.textContent = msg; w.appendChild(el);
+        setTimeout(() => el.remove(), 2600);
+      }
+      function copyText(txt, msg) {
+        const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); toast(msg || 'Berhasil disalin!', 'success'); } catch (e) { toast('Gagal menyalin.', 'warn'); }
+        ta.remove();
+      }
+      function showModal(title, bodyHtml, btns) {
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalBody').innerHTML = bodyHtml;
+        const a = document.getElementById('modalActions'); a.innerHTML = '';
+        btns.forEach(b => {
+          const btn = document.createElement('button'); btn.className = 'btn ' + (b.cls || ''); btn.textContent = b.text;
+          btn.onclick = () => { closeModal(); if (b.onClick) b.onClick(); }; a.appendChild(btn);
+        });
+        document.getElementById('modalBackdrop').classList.add('open');
+      }
+      function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+
+      /* =====================================================================
+         GEMINI API CALLER (WITH EXPONENTIAL BACKOFF + SAFE JSON PARSE)
+         ===================================================================== */
+      async function callGeminiJson(promptText) {
+        const viaGas = await callGasRpc_('askGemini', { prompt: promptText });
+        if (viaGas && viaGas.ok && viaGas.data) return viaGas.data;
+        if (!GEMINI_API_KEY) return null;
+        const payload = {
+          contents: [{ parts: [{ text: promptText }] }],
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.4 }
+        };
+        let delay = 1000;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          try {
+            const res = await fetch(GEMINI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+            if (res.ok) {
+              const data = await res.json();
+              const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+              if (txt) return JSON.parse(txt.replace(/^```json\s*/i, '').replace(/```$/i, '').trim());
+            }
+          } catch (e) {}
+          await new Promise(r => setTimeout(r, delay));
+          delay *= 2;
+        }
+        return null;
+      }
+
+      /* =====================================================================
+         WORD EXPORT & ISOLATED PRINT (2 LOGO 1:1)
+         ===================================================================== */
+      function rasterizeSvg(svg, size) {
+        return new Promise(res => {
+          try {
+            const c = document.createElement('canvas'); c.width = size; c.height = size;
+            const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, size, size);
+            const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+            const img = new Image();
+            img.onload = () => { ctx.drawImage(img, 0, 0, size, size); URL.revokeObjectURL(url); res(c.toDataURL('image/png')); };
+            img.onerror = () => { URL.revokeObjectURL(url); res(''); };
+            img.src = url;
+          } catch (e) { res(''); }
+        });
+      }
+      async function ensureLogosPng() {
+        if (!logoPngCache.left) logoPngCache.left = await rasterizeSvg(getTutWuriSvg(240), 240);
+        if (!logoPngCache.right) logoPngCache.right = await rasterizeSvg(getSmpn25Svg(240), 240);
+      }
+      function buildKop(forWord) {
+        const c = state.cfg;
+        if (forWord) {
+          return `<table style="width:100%;border-collapse:collapse;border:none;border-bottom:3px double #000;margin-bottom:10px;"><tr>
+            <td style="width:72px;text-align:center;border:none;">${logoPngCache.left ? `<img src="${logoPngCache.left}" width="66" height="66"/>` : ''}</td>
+            <td style="text-align:center;border:none;line-height:1.25;"><div style="font-size:11pt;font-weight:bold;">${esc(c.pemda)}</div><div style="font-size:14pt;font-weight:bold;">${esc(c.namaSekolah)}</div><div style="font-size:8.5pt;">${esc(c.alamat)} | Email: ${esc(c.email)}</div></td>
+            <td style="width:72px;text-align:center;border:none;">${logoPngCache.right ? `<img src="${logoPngCache.right}" width="66" height="66"/>` : ''}</td>
+          </tr></table>`;
+        }
+        return `<div class="kop-grid"><div>${getTutWuriSvg(66)}</div><div class="kop-text"><div class="kop-pemda">${esc(c.pemda)}</div><div class="kop-sekolah">${esc(c.namaSekolah)}</div><div class="kop-alamat">${esc(c.alamat)}<br/>Email: ${esc(c.email)}</div></div><div>${getSmpn25Svg(66)}</div></div>`;
+      }
+      function buildTtd(forWord) {
+        const c = state.cfg;
+        if (forWord) {
+          return `<table style="width:100%;border-collapse:collapse;border:none;margin-top:18px;"><tr>
+            <td style="width:50%;text-align:center;border:none;">Mengetahui,<br/>Kepala Sekolah<br/><br/><br/><br/><strong><u>${esc(c.namaKepsek)}</u></strong><br/>NIP. ${esc(c.nipKepsek)}</td>
+            <td style="width:50%;text-align:center;border:none;">${esc(c.tempatTtd)}, Desember 2026<br/>Guru Mata Pelajaran<br/><br/><br/><br/><strong><u>${esc(c.namaGuru)}</u></strong><br/>NIP. ${esc(c.nipGuru)}</td>
+          </tr></table>`;
+        }
+        return `<div class="ttd-grid"><div>Mengetahui,<br/>Kepala Sekolah<div class="ttd-space"></div><strong><u>${esc(c.namaKepsek)}</u></strong><br/>NIP. ${esc(c.nipKepsek)}</div><div>${esc(c.tempatTtd)}, Desember 2026<br/>Guru Mata Pelajaran<div class="ttd-space"></div><strong><u>${esc(c.namaGuru)}</u></strong><br/>NIP. ${esc(c.nipGuru)}</div></div>`;
+      }
+      function printIsolated(html, cls) {
+        const pa = document.getElementById('printArea');
+        pa.innerHTML = `<div class="paper-sheet ${cls || 'a4'}">${html}</div>`;
+        document.body.classList.add('printing-mode');
+        setTimeout(() => { window.print(); setTimeout(() => { document.body.classList.remove('printing-mode'); pa.innerHTML = ''; }, 300); }, 80);
+      }
+      async function downloadWord(bodyHtml, filename, paper, orient) {
+        await ensureLogosPng();
+        const isL = orient === 'landscape';
+        const w = paper === 'f4' ? (isL ? '330mm' : '215mm') : (isL ? '297mm' : '210mm');
+        const h = paper === 'f4' ? (isL ? '215mm' : '330mm') : (isL ? '210mm' : '297mm');
+        const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"/><style>@page WordSection1{size:${w} ${h};margin:14mm 15mm;mso-page-orientation:${orient || 'portrait'};}div.WordSection1{page:WordSection1;}body{font-family:"Times New Roman",serif;font-size:10pt;color:#000;}table.p-table{width:100%;border-collapse:collapse;margin:6pt 0;}table.p-table th,table.p-table td{border:0.75pt solid #000;padding:4pt 5pt;text-align:left;vertical-align:top;}table.p-table th{background:#e8eef5;}.doc-title{text-align:center;font-weight:bold;font-size:12pt;margin:6pt 0 2pt;}.doc-sub{text-align:center;font-size:9.5pt;margin-bottom:10pt;}h4.p-sec{margin:10pt 0 4pt;font-size:10pt;border-bottom:1px solid #333;}</style></head><body><div class="WordSection1">${bodyHtml}</div></body></html>`;
+        const url = URL.createObjectURL(new Blob(['\ufeff', doc], { type: 'application/msword;charset=utf-8' }));
+        const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast(`Word "${filename}" berhasil diunduh.`, 'success');
+      }
+
+      /* =====================================================================
+         NAVIGATION (3 PILAR + SUB-TABS)
+         ===================================================================== */
+      function switchPillar(p) {
+        activePillar = p;
+        document.querySelectorAll('.pillar-card').forEach(c => {
+          c.classList.remove('active-p1', 'active-p2', 'active-p3');
+          if (c.dataset.pillar === p) c.classList.add('active-' + p);
+        });
+        document.querySelectorAll('.pillar-pane').forEach(el => el.classList.toggle('active', el.id === 'pillar-' + p));
+        refreshActiveTab();
+      }
+      function switchSub(p, subId) {
+        activeSub[p] = subId;
+        document.querySelectorAll(`[data-subbar="${p}"] .sub-tab-btn`).forEach(b => b.classList.toggle('active', b.dataset.sub === subId));
+        document.querySelectorAll(`#pillar-${p} .sub-pane`).forEach(el => el.classList.toggle('active', el.id === 'sub-' + subId));
+        refreshActiveTab();
+      }
+      function refreshActiveTab() {
+        renderHeader(); renderSyncStrip();
+        const sub = activeSub[activePillar];
+        if (sub === 'p1-analitik') renderP1Analitik();
+        else if (sub === 'p1-live') renderP1Live();
+        else if (sub === 'p1-rekap') renderP1Rekap();
+        else if (sub === 'p1-config') renderP1Config();
+        else if (sub === 'p2-absen') renderP2Absen();
+        else if (sub === 'p2-jurnal') renderP2Jurnal();
+        else if (sub === 'p2-gemini') renderP2Gemini();
+        else if (sub === 'p2-matriks') renderP2Matriks();
+        else if (sub === 'p3-db') renderP3Db();
+        else if (sub === 'p3-rpp') renderP3Rpp();
+        else if (sub === 'p3-soal') renderP3Soal();
+      }
+
+      function renderHeader() {
+        document.getElementById('hdrLogo').innerHTML = getSmpn25Svg(34);
+        document.getElementById('hdrSchoolName').textContent = state.cfg.namaSekolah;
+        document.getElementById('hdrSubInfo').textContent = `${state.cfg.mapel} • TP ${state.cfg.tahunAjaran} • Semester ${state.cfg.semester} • KKM ${state.cfg.kkm}`;
+        const hSel = document.getElementById('hdrExamSel');
+        const prev = hSel.value || 'u1';
+        hSel.innerHTML = state.exams.map(e => `<option value="${e.id}">${esc(e.label)}</option>`).join('');
+        if (state.exams.some(e => e.id === prev)) hSel.value = prev;
+      }
+      function renderSyncStrip() {
+        const synced = state.sessions.filter(s => s.synced).length;
+        document.getElementById('syncPills').innerHTML = `
+          <span class="badge badge-green">✓ ${synced} Sesi Mengajar Tersinkron ke Rekap</span>
+          <span class="badge badge-accent">📄 ${state.sessions.length} RPP Siap Cetak</span>
+          <span class="badge badge-indigo">🧠 ${state.bankSoalPacks.length} Paket Bank Soal</span>
+          <span class="badge badge-teal">📚 ${state.dbTitles.length} BAB Database (7/8/9)</span>
+          <span class="badge badge-accent">☁️ ${esc(cloudSyncStatus)}</span>`;
+      }
+
+      /* =====================================================================
+         PILAR 1 RENDERS
+         ===================================================================== */
+      function renderP1Analitik() {
+        const all = [];
+        Object.keys(state.classes).forEach(kls => state.classes[kls].forEach(s => all.push({ kls, ...s, ...computeServerNA_(s, state.weights) })));
+        const tuntas = all.filter(x => x.tuntas).length;
+        const pct = all.length ? Math.round(tuntas / all.length * 100) : 0;
+        const avg = all.length ? (all.reduce((a, b) => a + b.na, 0) / all.length).toFixed(1) : '0';
+        const belum = all.filter(x => x.pas === '' || x.pas == null).length;
+        const locked = all.filter(x => x.locked).length;
+
+        document.getElementById('p1Kpis').innerHTML = `
+          <div class="kpi kpi-accent"><div class="kpi-label">Total Kelas &amp; Siswa</div><div class="kpi-val">${Object.keys(state.classes).length} / ${all.length}</div><div class="kpi-sub">7A, 7B, 8A, 9A</div></div>
+          <div class="kpi kpi-green"><div class="kpi-label">Tingkat Ketuntasan</div><div class="kpi-val">${pct}%</div><div class="kpi-sub">${tuntas} tuntas KKM ${state.weights.kkm}</div></div>
+          <div class="kpi kpi-indigo"><div class="kpi-label">Rata-rata NA Global</div><div class="kpi-val">${avg}</div><div class="kpi-sub">computeServerNA_</div></div>
+          <div class="kpi kpi-amber"><div class="kpi-label">Belum Ikut PAS</div><div class="kpi-val">${belum}</div><div class="kpi-sub">Terpantau di Radar</div></div>
+          <div class="kpi kpi-red"><div class="kpi-label">Terkunci KKM</div><div class="kpi-val">${locked}</div><div class="kpi-sub">Alpa &gt; 4 &amp; Lari &gt; 3</div></div>`;
+
+        document.getElementById('p1Bars').innerHTML = Object.keys(state.classes).map(kls => {
+          const arr = all.filter(x => x.kls === kls);
+          const p = Math.round(arr.filter(x => x.tuntas).length / (arr.length || 1) * 100);
+          const a = (arr.reduce((s, x) => s + x.na, 0) / (arr.length || 1)).toFixed(1);
+          return `<div class="bar-row"><strong>${kls}</strong><div class="bar-track"><div class="bar-fill" style="width:${p}%"></div></div><span style="text-align:right;font-size:11.5px;">${p}% (Avg ${a})</span></div>`;
+        }).join('');
+
+        document.getElementById('p1Top5').innerHTML = [...all].sort((a, b) => b.na - a.na).slice(0, 5)
+          .map((x, i) => `<tr><td>${i + 1}</td><td><strong>${esc(x.nama)}</strong></td><td>${x.kls}</td><td><strong>${x.na}</strong></td><td><span class="badge badge-green">Tuntas</span></td></tr>`).join('');
+
+        const rem = all.filter(x => !x.tuntas || x.locked);
+        document.getElementById('p1Remedial').innerHTML = rem.map(x => `
+          <tr><td><strong>${esc(x.nama)}</strong></td><td>${x.kls}</td><td>A:${x.al} / L:${x.lr}</td><td><strong>${x.na}</strong></td>
+          <td><span class="badge ${x.locked ? 'badge-red' : 'badge-amber'}">${x.locked ? 'Kunci KKM' : 'Remedial'}</span></td>
+          <td><button class="btn btn-xs btn-indigo" data-jump-ai="${esc(x.id)}">🤖 Konsultasi Gemini →</button></td></tr>`).join('');
+
+        document.querySelectorAll('[data-jump-ai]').forEach(b => b.onclick = () => {
+          switchPillar('p2'); switchSub('p2', 'p2-gemini');
+          document.getElementById('aiConsultMode').value = 'siswa';
+          renderP2Gemini();
+          document.getElementById('aiConsultTarget').value = b.dataset.jumpAi;
+          renderAiCrossSummary();
+          toast('Siswa dimuat ke Konsultasi Gemini AI!', 'success');
+        });
+      }
+
+      function renderP1Live() {
+        const sel = document.getElementById('liveExamSel');
+        const cur = sel.value || state.exams[0].id;
+        sel.innerHTML = state.exams.map(e => `<option value="${e.id}">${esc(e.label)}</option>`).join('');
+        sel.value = cur;
+        const klsF = document.getElementById('liveClassFilter').value;
+        const q = (document.getElementById('liveSearch').value || '').toLowerCase();
+        const rows = state.liveRows.filter(r => r.examId === cur && (klsF === 'ALL' || r.kelas === klsF) && (!q || r.nama.toLowerCase().includes(q)));
+        const kkm = Number(state.weights.kkm) || 70;
+        const tuntas = rows.filter(r => r.skor >= kkm).length;
+        const avg = rows.length ? (rows.reduce((a, b) => a + b.skor, 0) / rows.length).toFixed(1) : '0';
+        const maxS = rows.length ? Math.max(...rows.map(r => r.skor)) : 0;
+
+        const doneSet = new Set(state.liveRows.map(r => r.nama.toLowerCase()));
+        const belum = [];
+        Object.keys(state.classes).forEach(kls => state.classes[kls].forEach(s => { if (!doneSet.has(s.nama.toLowerCase())) belum.push({ kls, nama: s.nama }); }));
+
+        document.getElementById('liveKpis').innerHTML = `
+          <div class="kpi kpi-accent"><div class="kpi-label">Peserta Masuk</div><div class="kpi-val">${rows.length}</div><div class="kpi-sub">Paket ${cur}</div></div>
+          <div class="kpi kpi-green"><div class="kpi-label">Tuntas KKM</div><div class="kpi-val">${tuntas}</div><div class="kpi-sub">KKM ${kkm}</div></div>
+          <div class="kpi kpi-indigo"><div class="kpi-label">Rata-rata Live</div><div class="kpi-val">${avg}</div><div class="kpi-sub">Skor masuk</div></div>
+          <div class="kpi kpi-green"><div class="kpi-label">Skor Tertinggi</div><div class="kpi-val">${maxS}</div><div class="kpi-sub">Nilai puncak</div></div>
+          <div class="kpi kpi-amber"><div class="kpi-label">Belum Ujian</div><div class="kpi-val">${belum.length}</div><div class="kpi-sub">Semua kelas</div></div>`;
+
+        document.getElementById('liveRadarList').innerHTML = belum.map(b => `<span class="badge badge-amber">${b.kls}: ${esc(b.nama)}</span>`).join('') || `<span class="badge badge-green">Semua sudah ujian!</span>`;
+        document.getElementById('liveTbody').innerHTML = rows.map((r, i) => `
+          <tr><td>${i + 1}</td><td><strong>${r.kelas}</strong></td><td><strong>${esc(r.nama)}</strong></td><td><span class="badge ${r.app === 'Exambro' ? 'badge-green' : 'badge-amber'}">${esc(r.app)}</span></td><td><strong>${r.skor}</strong></td><td><span class="badge ${r.skor >= kkm ? 'badge-green' : 'badge-red'}">${r.skor >= kkm ? 'Tuntas' : 'Remedial'}</span></td><td>${esc(r.waktu)}</td></tr>`).join('') || `<tr><td colspan="7" class="text-center" style="color:var(--muted);">Belum ada peserta pada paket ujian ini.</td></tr>`;
+      }
+
+      function renderP1Rekap() {
+        document.getElementById('rekapKkmLbl').textContent = state.weights.kkm;
+        const kls = document.getElementById('rekapClassSel').value;
+        const list = state.classes[kls] || [];
+        document.getElementById('rekapTbody').innerHTML = list.map((s, idx) => {
+          const r = computeServerNA_(s, state.weights);
+          return `<tr>
+            <td>${idx + 1}</td>
+            <td><strong>${esc(s.nama)}</strong> ${s.syncedFromP2 ? '<span class="badge badge-accent" style="font-size:9.5px;">Sync dari Mengajar</span>' : ''}</td>
+            <td><input class="cell-inp" type="text" value="${esc(s.nh)}" data-ri="${idx}" data-rk="nh" style="width:82px;" /></td>
+            <td><input class="cell-inp" type="number" value="${esc(s.ub)}" data-ri="${idx}" data-rk="ub" style="width:50px;" /></td>
+            <td><input class="cell-inp" type="number" value="${esc(s.pas)}" data-ri="${idx}" data-rk="pas" style="width:50px;" /></td>
+            <td><input class="cell-inp" type="number" value="${esc(s.esai)}" data-ri="${idx}" data-rk="esai" style="width:50px;" /></td>
+            <td class="text-center"><input type="checkbox" ${s.bukuCat ? 'checked' : ''} data-ri="${idx}" data-rk="bukuCat" /></td>
+            <td class="text-center"><input type="checkbox" ${s.bukuLat ? 'checked' : ''} data-ri="${idx}" data-rk="bukuLat" /></td>
+            <td><input class="cell-inp" type="number" value="${s.tmb}" data-ri="${idx}" data-rk="tmb" style="width:44px;" /></td>
+            <td><input class="cell-inp" type="number" value="${s.s}" data-ri="${idx}" data-rk="s" style="width:42px;" /></td>
+            <td><input class="cell-inp" type="number" value="${s.i}" data-ri="${idx}" data-rk="i" style="width:42px;" /></td>
+            <td><input class="cell-inp" type="number" value="${s.al}" data-ri="${idx}" data-rk="al" style="width:42px;" /></td>
+            <td><input class="cell-inp" type="number" value="${s.lr}" data-ri="${idx}" data-rk="lr" style="width:42px;" /></td>
+            <td class="text-center"><input type="checkbox" ${s.kkmUnlocked ? 'checked' : ''} data-ri="${idx}" data-rk="kkmUnlocked" /></td>
+            <td><strong style="color:var(--accent);font-size:13.5px;">${r.na}</strong></td>
+            <td><span class="badge ${r.locked ? 'badge-red' : (r.tuntas ? 'badge-green' : 'badge-amber')}">${r.locked ? 'Kunci KKM' : (r.tuntas ? 'Tuntas' : 'Remedial')}</span></td>
+          </tr>`;
+        }).join('');
+        document.querySelectorAll('[data-ri]').forEach(el => {
+          el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
+            const s = state.classes[kls][Number(el.dataset.ri)];
+            s[el.dataset.rk] = el.type === 'checkbox' ? el.checked : (el.type === 'number' ? (el.value === '' ? '' : Number(el.value)) : el.value);
+            saveState(true); renderP1Rekap();
+          });
+        });
+      }
+
+      function buildRaporHtml(kls, forWord) {
+        const list = state.classes[kls] || [];
+        const rows = list.map((s, i) => {
+          const r = computeServerNA_(s, state.weights);
+          return `<tr><td style="text-align:center;">${i + 1}</td><td>${esc(s.nama)}</td><td style="text-align:center;">${esc(s.nh)}</td><td style="text-align:center;">${esc(s.ub)}</td><td style="text-align:center;">${esc(s.pas)}</td><td style="text-align:center;">${esc(s.esai)}</td><td style="text-align:center;font-weight:bold;">${r.na}</td><td style="text-align:center;">${r.locked ? 'Kunci KKM' : (r.tuntas ? 'Tuntas' : 'Remedial')}</td></tr>`;
+        }).join('');
+        return `${buildKop(forWord)}<div class="doc-title">DAFTAR NILAI RAPOR ${esc(state.cfg.mapel)} — KELAS ${esc(kls)}</div><div class="doc-sub">TP ${esc(state.cfg.tahunAjaran)} | Semester ${esc(state.cfg.semester)} | KKM: ${state.weights.kkm}</div><table class="p-table"><thead><tr><th>No</th><th>Nama Siswa</th><th>NH</th><th>UB</th><th>PAS</th><th>Esai</th><th>NA</th><th>Ket</th></tr></thead><tbody>${rows}</tbody></table>${buildTtd(forWord)}`;
+      }
+
+      function renderP1Config() {
+        document.getElementById('cfgGasUrl').value = state.cfg.gasUrl;
+        document.getElementById('cfgPublicUrl').value = state.cfg.publicUrl;
+        document.querySelectorAll('[data-cfg]').forEach(el => { if (document.activeElement !== el) el.value = state.cfg[el.dataset.cfg] ?? ''; });
+
+        const modes = [['siswa', 'Portal Siswa'], ['walikelas', 'Wali Kelas'], ['ujian', 'Ujian Exambro'], ['rapor', 'Portal Rapor'], ['perangkat', 'Perangkat Ajar']];
+        document.getElementById('waLinksList').innerHTML = modes.map(([m, nm]) => {
+          const clean = `${state.cfg.publicUrl.replace(/\/$/, '')}/?mode=${m}`;
+          return `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--surface3);padding:6px 9px;border-radius:8px;border:1px solid var(--border);font-size:11.5px;">
+            <div style="min-width:0;overflow:hidden;text-overflow:ellipsis;"><strong>${nm}:</strong> <code style="color:var(--accent);">${esc(clean)}</code></div>
+            <button class="btn btn-xs btn-green" data-cpurl="${esc(clean)}">📋 Copy Anti-Blokir</button>
+          </div>`;
+        }).join('');
+        document.querySelectorAll('[data-cpurl]').forEach(b => b.onclick = () => copyText(b.dataset.cpurl, 'Link Anti-Blokir WA disalin!'));
+
+        document.getElementById('portalToggles').innerHTML = Object.keys(state.portals).map(k =>
+          `<button class="btn btn-xs ${state.portals[k] ? 'btn-green' : 'btn-red'}" data-ptog="${k}">${k.toUpperCase()}: ${state.portals[k] ? 'DIBUKA' : 'DIKUNCI'}</button>`
+        ).join('');
+        document.querySelectorAll('[data-ptog]').forEach(b => b.onclick = () => { state.portals[b.dataset.ptog] = !state.portals[b.dataset.ptog]; saveState(true); renderP1Config(); });
+      }
+
+      /* =====================================================================
+         PILAR 2: MENGAJAR & KONSULTASI GEMINI
+         ===================================================================== */
+      function getSessionCompositeKey_(date, kelas, jam) {
+        return `${String(date || '').trim()}__${String(kelas || '').trim()}__${String(jam || '').trim()}`;
+      }
+      function initP2Draft(kls, loadExisting) {
+        const dt = (document.getElementById('p2Date') && document.getElementById('p2Date').value) || todayISO();
+        const jam = (document.getElementById('p2Jam') && document.getElementById('p2Jam').value) || '1-2 (07.30 - 08.50)';
+        const key = getSessionCompositeKey_(dt, kls, jam);
+        const existing = loadExisting !== false
+          ? state.sessions.find(s => getSessionCompositeKey_(s.date, s.kelas, s.jam) === key)
+          : null;
+        if (existing && Array.isArray(existing.records) && existing.records.length) {
+          editingSessionId = existing.id;
+          p2Draft = (state.classes[kls] || []).map(s => {
+            const rec = existing.records.find(r => r.id === s.id);
+            return rec ? { ...rec } : { id: s.id, nama: s.nama, status: 'H', nh: 80, lvl: 'B', masalah: '', saran: '' };
+          });
+          if (document.getElementById('p2MasalahKelas')) document.getElementById('p2MasalahKelas').value = existing.masalah || '';
+          if (document.getElementById('p2SaranKelas')) document.getElementById('p2SaranKelas').value = existing.saran || '';
+        } else {
+          editingSessionId = null;
+          p2Draft = (state.classes[kls] || []).map(s => ({ id: s.id, nama: s.nama, status: 'H', nh: 80, lvl: 'B', masalah: '', saran: '' }));
+        }
+      }
+      function updateP2LiveCounters_() {
+        const c = { H: 0, S: 0, I: 0, A: 0, L: 0 };
+        p2Draft.forEach(r => { if (c[r.status] !== undefined) c[r.status]++; });
+        const host = document.getElementById('p2LiveCounters');
+        if (host) {
+          host.innerHTML = `<span class="badge badge-green">H: ${c.H}</span><span class="badge badge-accent">S: ${c.S}</span><span class="badge badge-amber">I: ${c.I}</span><span class="badge badge-red">A: ${c.A}</span><span class="badge badge-indigo">L: ${c.L}</span>`;
+        }
+        const badge = document.getElementById('p2EditBadge');
+        if (badge) {
+          badge.textContent = editingSessionId ? 'Mode: Edit Sesi Tersimpan' : 'Mode: Sesi Baru';
+          badge.className = 'badge ' + (editingSessionId ? 'badge-amber' : 'badge-accent');
+        }
+      }
+      function renderP2Absen() {
+        const dt = document.getElementById('p2Date');
+        if (!dt.value) dt.value = todayISO();
+        document.getElementById('p2DateLbl').textContent = dt.value;
+        const kls = document.getElementById('p2Class').value;
+        const g = kls.startsWith('7') ? '7' : kls.startsWith('8') ? '8' : '9';
+        if (!p2Draft.length || p2Draft[0].id.split('-')[0] !== kls) initP2Draft(kls, true);
+
+        const babs = state.dbTitles.filter(x => x.grade === g);
+        const babSel = document.getElementById('p2BabSel');
+        const prevB = babSel.value;
+        babSel.innerHTML = babs.map(x => `<option value="${x.id}">BAB ${x.bab}: ${esc(x.namaBab)}</option>`).join('');
+        if (babs.some(x => x.id === prevB)) babSel.value = prevB;
+        renderP2CpPreview();
+
+        const cycle = ['H', 'S', 'I', 'A', 'L'];
+        const clsList = state.classes[kls] || [];
+        document.getElementById('p2StudentTbody').innerHTML = p2Draft.map((r, idx) => {
+          const st = clsList.find(x => x.id === r.id) || { al: 0, lr: 0, kkmUnlocked: false };
+          const projA = (Number(st.al) || 0) + (r.status === 'A' && !editingSessionId ? 1 : 0);
+          const projL = (Number(st.lr) || 0) + (r.status === 'L' && !editingSessionId ? 1 : 0);
+          let warnBadge = '';
+          if (projA > 4 && projL > 3 && !st.kkmUnlocked) warnBadge = `<span class="badge badge-red" style="font-size:9.5px;margin-left:4px;">Kunci KKM (A:${projA}/L:${projL})</span>`;
+          else if (projA >= 3 || projL >= 2) warnBadge = `<span class="badge badge-amber" style="font-size:9.5px;margin-left:4px;">Rawan KKM (A:${projA}/L:${projL})</span>`;
+          return `<tr>
+            <td>${idx + 1}</td>
+            <td><strong>${esc(r.nama)}</strong>${warnBadge}</td>
+            <td><button class="abs-cycle-btn st-${r.status}" data-p2st="${idx}">${r.status}</button></td>
+            <td><input class="cell-inp" type="number" min="0" max="100" value="${r.status === 'H' ? r.nh : ''}" ${r.status !== 'H' ? 'disabled' : ''} data-p2nh="${idx}" style="width:60px;" /></td>
+            <td><div class="lvl-group">${['BM', 'M', 'C', 'B', 'SM'].map(l => `<button class="lvl-btn ${r.lvl === l ? 'active' : ''}" data-p2lv="${idx}" data-lv="${l}">${l}</button>`).join('')}</div></td>
+            <td><input class="cell-inp" type="text" value="${esc(r.masalah)}" data-p2ms="${idx}" placeholder="Kendala siswa..." /></td>
+            <td><input class="cell-inp" type="text" value="${esc(r.saran)}" data-p2sr="${idx}" placeholder="Saran..." /></td>
+          </tr>`;
+        }).join('');
+        updateP2LiveCounters_();
+        document.querySelectorAll('[data-p2st]').forEach(b => b.onclick = () => {
+          const r = p2Draft[Number(b.dataset.p2st)];
+          r.status = cycle[(cycle.indexOf(r.status) + 1) % cycle.length];
+          if (r.status !== 'H') r.nh = ''; else if (r.nh === '') r.nh = 80;
+          renderP2Absen();
+        });
+        document.querySelectorAll('[data-p2nh]').forEach(i => i.oninput = () => { p2Draft[Number(i.dataset.p2nh)].nh = i.value === '' ? '' : Number(i.value); });
+        document.querySelectorAll('[data-p2lv]').forEach(b => b.onclick = () => { p2Draft[Number(b.dataset.p2lv)].lvl = b.dataset.lv; renderP2Absen(); });
+        document.querySelectorAll('[data-p2ms]').forEach(i => i.oninput = () => { p2Draft[Number(i.dataset.p2ms)].masalah = i.value; });
+        document.querySelectorAll('[data-p2sr]').forEach(i => i.oninput = () => { p2Draft[Number(i.dataset.p2sr)].saran = i.value; });
+      }
+      function renderP2CpPreview() {
+        const g = document.getElementById('p2Class').value.startsWith('7') ? '7' : (document.getElementById('p2Class').value.startsWith('8') ? '8' : '9');
+        const babs = state.dbTitles.filter(x => x.grade === g);
+        const item = babs.find(x => x.id === document.getElementById('p2BabSel').value) || babs[0];
+        if (!item) return;
+        const jSel = document.getElementById('p2JudulSel');
+        const prev = jSel.value;
+        jSel.innerHTML = item.juduls.map(j => `<option value="${esc(j)}">${esc(j)}</option>`).join('');
+        if (item.juduls.includes(prev)) jSel.value = prev;
+        const fl = FLIP_LINKS[g] ? `<a href="${FLIP_LINKS[g]}" target="_blank" rel="noopener" style="color:var(--accent);font-size:11px;">📖 Buku Modul FlipHTML5 Kls ${g}</a>` : '';
+        document.getElementById('p2CpAtpPreview').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><span class="badge badge-indigo">${esc(item.atpCode)}</span>${fl}</div><div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;">${esc(item.cp)}</div>`;
+      }
+      function renderP2Jurnal() {
+        document.getElementById('p2JurnalTbody').innerHTML = state.sessions.map((s, i) => `
+          <tr>
+            <td>${i + 1}</td><td style="white-space:nowrap;">${esc(s.date)}<br/><span style="font-size:10.5px;color:var(--muted);">${esc(s.jam || '')}</span></td><td><strong>${esc(s.kelas)}</strong></td>
+            <td><strong>BAB ${s.bab}: ${esc(s.namaBab)}</strong><br/><span style="color:var(--accent);">${esc(s.judul)}</span></td>
+            <td>${esc(s.absSum)}</td><td><strong>${esc(s.avgNh)}</strong></td>
+            <td style="max-width:230px;font-size:11.5px;"><div><strong>M:</strong> ${esc(s.masalah)}</div><div style="color:#4ade80;"><strong>S:</strong> ${esc(s.saran)}</div></td>
+            <td style="display:flex;gap:4px;flex-wrap:wrap;">
+              <button class="btn btn-xs btn-amber" data-editses="${s.id}">✏️ Edit</button>
+              <button class="btn btn-xs btn-indigo" data-torpp="${s.id}">📄 RPP →</button>
+            </td>
+          </tr>`).join('');
+        document.querySelectorAll('[data-editses]').forEach(b => b.onclick = () => {
+          const ses = state.sessions.find(x => x.id === b.dataset.editses); if (!ses) return;
+          document.getElementById('p2Date').value = ses.date;
+          document.getElementById('p2Jam').value = ses.jam || '1-2 (07.30 - 08.50)';
+          document.getElementById('p2Class').value = ses.kelas;
+          initP2Draft(ses.kelas, true);
+          switchSub('p2', 'p2-absen');
+          toast(`Mode Edit aktif untuk sesi ${ses.kelas} (${ses.date}).`, 'warn');
+        });
+        document.querySelectorAll('[data-torpp]').forEach(b => b.onclick = () => {
+          const ses = state.sessions.find(x => x.id === b.dataset.torpp); if (!ses) return;
+          switchPillar('p3'); switchSub('p3', 'p3-rpp');
+          document.getElementById('rppGradeSel').value = ses.grade;
+          document.getElementById('rppDocType').value = 'rpp';
+          renderP3Rpp();
+          const dbMatch = state.dbTitles.find(x => x.grade === ses.grade && x.bab === ses.bab);
+          if (dbMatch) document.getElementById('rppBabSel').value = dbMatch.id;
+          document.getElementById('rppTopik').value = ses.judul;
+          document.getElementById('rppRefleksi').value = `Permasalahan (${ses.kelas}): ${ses.masalah}
+Saran Tindak Lanjut: ${ses.saran}`;
+          renderRppPaper();
+          toast('Data sesi mengajar berhasil dikirim ke Studio RPP Pilar 3!', 'success');
+        });
+      }
+      function renderP2Matriks() {
+        const mInp = document.getElementById('matriksMonthSel');
+        if (!mInp.value) mInp.value = todayISO().slice(0, 7);
+        const kls = document.getElementById('matriksClassSel').value;
+        const ym = mInp.value;
+        const sesList = state.sessions
+          .filter(s => s.kelas === kls && String(s.date || '').startsWith(ym) && Array.isArray(s.records))
+          .sort((a, b) => a.date.localeCompare(b.date));
+        const students = state.classes[kls] || [];
+        if (!sesList.length) {
+          document.getElementById('p2MatriksHost').innerHTML = `<p style="color:var(--muted);padding:12px;">Belum ada log presensi granular untuk kelas <strong>${esc(kls)}</strong> pada bulan <strong>${esc(ym)}</strong>.</p>`;
+          return;
+        }
+        const thDates = sesList.map(s => `<th style="text-align:center;">${esc(s.date.slice(8, 10))}<br/><span style="font-size:9px;color:var(--muted);">${esc((s.jam || '').slice(0, 5))}</span></th>`).join('');
+        const rows = students.map((st, idx) => {
+          const tot = { H: 0, S: 0, I: 0, A: 0, L: 0 };
+          const cells = sesList.map(ses => {
+            const rec = ses.records.find(r => r.id === st.id);
+            const code = rec ? rec.status : '-';
+            if (tot[code] !== undefined) tot[code]++;
+            return `<td style="text-align:center;">${code !== '-' ? `<span class="badge st-${code}" style="padding:1px 6px;">${code}</span>` : '-'}</td>`;
+          }).join('');
+          const r = computeServerNA_(st, state.weights);
+          const kkmInfo = r.locked ? '<span class="badge badge-red">Kunci KKM</span>' : ((st.al >= 3 || st.lr >= 2) ? '<span class="badge badge-amber">Rawan</span>' : '<span class="badge badge-green">Aman</span>');
+          return `<tr><td>${idx + 1}</td><td><strong>${esc(st.nama)}</strong></td>${cells}<td>${tot.H}</td><td>${tot.S}</td><td>${tot.I}</td><td><strong>${tot.A}</strong></td><td><strong>${tot.L}</strong></td><td>${kkmInfo}</td></tr>`;
+        }).join('');
+        document.getElementById('p2MatriksHost').innerHTML = `<table class="ui-table"><thead><tr><th>No</th><th>Nama Siswa</th>${thDates}<th>H</th><th>S</th><th>I</th><th>A</th><th>L</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>`;
+      }
+
+      function buildJurnalHtml(forWord) {
+        const rows = state.sessions.map((s, i) => `<tr><td style="text-align:center;">${i + 1}</td><td>${esc(s.date)}</td><td style="text-align:center;">${esc(s.kelas)}</td><td>BAB ${s.bab}: ${esc(s.judul)}</td><td style="text-align:center;">${esc(s.absSum)} | NH ${esc(s.avgNh)}</td><td><strong>Masalah:</strong> ${esc(s.masalah)}<br/><strong>Saran:</strong> ${esc(s.saran)}</td></tr>`).join('');
+        return `${buildKop(forWord)}<div class="doc-title">REKAP DAFTAR MENGAJAR GURU — ${esc(state.cfg.mapel)}</div><div class="doc-sub">TP ${esc(state.cfg.tahunAjaran)} | Semester ${esc(state.cfg.semester)}</div><table class="p-table"><thead><tr><th>No</th><th>Tanggal</th><th>Kelas</th><th>BAB &amp; Judul/TP</th><th>Absen &amp; NH</th><th>Permasalahan &amp; Saran</th></tr></thead><tbody>${rows}</tbody></table>${buildTtd(forWord)}`;
+      }
+
+      /* 2C. KONSULTASI GEMINI AI */
+      function renderP2Gemini() {
+        const mode = document.getElementById('aiConsultMode').value;
+        const sel = document.getElementById('aiConsultTarget');
+        const prev = sel.value;
+        if (mode === 'siswa') {
+          const opts = [];
+          Object.keys(state.classes).forEach(kls => state.classes[kls].forEach(s => {
+            const r = computeServerNA_(s, state.weights);
+            opts.push(`<option value="${s.id}">${kls} — ${esc(s.nama)} (NA: ${r.na}${r.locked ? ' • KUNCI KKM' : (!r.tuntas ? ' • REMEDIAL' : '')})</option>`);
+          }));
+          sel.innerHTML = opts.join('');
+        } else {
+          sel.innerHTML = Object.keys(state.classes).map(k => `<option value="${k}">Ringkasan Kelas ${k}</option>`).join('');
+        }
+        if (prev && Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
+        renderAiCrossSummary();
+      }
+
+      function getSelectedConsultContext() {
+        const mode = document.getElementById('aiConsultMode').value;
+        const val = document.getElementById('aiConsultTarget').value;
+        if (mode === 'siswa') {
+          for (const kls of Object.keys(state.classes)) {
+            const s = state.classes[kls].find(x => x.id === val);
+            if (s) {
+              const r = computeServerNA_(s, state.weights);
+              const logs = state.sessions.filter(se => se.kelas === kls).map(se => `${se.date} (BAB ${se.bab}): ${se.masalah}`).join('; ');
+              return { label: `${s.nama} (Kelas ${kls})`, kls, text: `Siswa: ${s.nama}, Kelas: ${kls}, NH: [${s.nh}], UB: ${s.ub}, PAS: ${s.pas || 'Belum'}, Esai: ${s.esai}, NA: ${r.na}, Alpa: ${s.al}, Lari: ${s.lr}, Kunci KKM: ${r.locked ? 'YA' : 'Tidak'}, KKM: ${state.weights.kkm}. Riwayat KBM Kelas: ${logs || '-'}` };
+            }
+          }
+        }
+        const arr = state.classes[val] || [];
+        const rem = arr.filter(s => !computeServerNA_(s, state.weights).tuntas).map(s => s.nama);
+        return { label: `Kelas ${val}`, kls: val, text: `Kelas: ${val}, Total Siswa: ${arr.length}, Siswa Remedial: ${rem.join(', ') || 'Tidak ada'}, KKM: ${state.weights.kkm}.` };
+      }
+
+      function renderAiCrossSummary() {
+        const ctx = getSelectedConsultContext();
+        document.getElementById('aiCrossDataSummary').innerHTML = `<div class="ai-box-title">🔗 Data Gabungan Lintas Pilar (P1 + P2)</div><div style="font-size:12px;color:#cbd5e1;">${esc(ctx.text)}</div>`;
+      }
+
+      /* =====================================================================
+         PILAR 3: DATABASE, STUDIO RPP & BANK SOAL GEMINI
+         ===================================================================== */
+      function renderP3Db() {
+        const g = document.getElementById('dbGradeFilter').value;
+        const btn = document.getElementById('dbFlipBtn');
+        if (FLIP_LINKS[g]) { btn.href = FLIP_LINKS[g]; btn.style.display = 'inline-flex'; btn.textContent = `📖 Buka Buku Modul FlipHTML5 Kelas ${g}`; }
+        else btn.style.display = 'none';
+
+        const items = state.dbTitles.filter(x => x.grade === g);
+        document.getElementById('dbCardsHost').innerHTML = items.map(x => `
+          <div class="card" style="padding:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+              <div><span class="badge badge-indigo">BAB ${x.bab}</span> <span class="badge badge-teal">${esc(x.elemen)}</span> <strong style="margin-left:5px;">${esc(x.namaBab)}</strong></div>
+              <button class="btn btn-xs" data-editdb="${x.id}">✏️ Edit</button>
+            </div>
+            <div style="font-size:12px;color:#cbd5e1;margin-bottom:4px;"><strong>CP:</strong> ${esc(x.cp)}</div>
+            <div style="font-size:12px;color:var(--accent);"><strong>${esc(x.atpCode)}:</strong> ${x.juduls.map(esc).join(' • ')}</div>
+          </div>`).join('');
+        document.querySelectorAll('[data-editdb]').forEach(b => b.onclick = () => openDbModal(state.dbTitles.find(x => x.id === b.dataset.editdb)));
+      }
+
+      function openDbModal(item) {
+        const d = item || { id: '', grade: document.getElementById('dbGradeFilter').value, bab: 1, namaBab: '', elemen: 'BK', cp: '', atpCode: 'INF-NEW', juduls: [] };
+        showModal(item ? 'Edit BAB, CP & ATP' : 'Tambah BAB Baru', `
+          <div class="grid-3" style="margin-bottom:8px;">
+            <div class="field"><label class="field-label">Kelas</label><select id="mG"><option value="7" ${d.grade === '7' ? 'selected' : ''}>7</option><option value="8" ${d.grade === '8' ? 'selected' : ''}>8</option><option value="9" ${d.grade === '9' ? 'selected' : ''}>9</option></select></div>
+            <div class="field"><label class="field-label">BAB</label><input type="number" id="mB" value="${d.bab}" /></div>
+            <div class="field"><label class="field-label">Elemen</label><input type="text" id="mE" value="${esc(d.elemen)}" /></div>
+          </div>
+          <div class="field" style="margin-bottom:8px;"><label class="field-label">Nama BAB</label><input type="text" id="mN" value="${esc(d.namaBab)}" /></div>
+          <div class="field" style="margin-bottom:8px;"><label class="field-label">Teks CP</label><textarea id="mC">${esc(d.cp)}</textarea></div>
+          <div class="field" style="margin-bottom:8px;"><label class="field-label">Kode ATP</label><input type="text" id="mA" value="${esc(d.atpCode)}" /></div>
+          <div class="field"><label class="field-label">Judul Pertemuan (pisahkan baris baru)</label><textarea id="mJ">${esc(d.juduls.join('\n'))}</textarea></div>
+        `, [
+          { text: 'Batal' },
+          {
+            text: '💾 Simpan', cls: 'btn-primary', onClick: () => {
+              const obj = { id: item ? d.id : 'DB-' + Date.now(), grade: document.getElementById('mG').value, bab: Number(document.getElementById('mB').value) || 1, elemen: document.getElementById('mE').value, namaBab: document.getElementById('mN').value, cp: document.getElementById('mC').value, atpCode: document.getElementById('mA').value, juduls: document.getElementById('mJ').value.split('\n').map(s => s.trim()).filter(Boolean) };
+              if (item) { const i = state.dbTitles.findIndex(x => x.id === d.id); state.dbTitles[i] = obj; } else state.dbTitles.push(obj);
+              saveState(true); renderP3Db(); toast('Database BAB/CP/ATP diperbarui!', 'success');
+            }
+          }
+        ]);
+      }
+
+      /* 3B. STUDIO RPP */
+      function renderP3Rpp() {
+        const g = document.getElementById('rppGradeSel').value;
+        const babs = state.dbTitles.filter(x => x.grade === g);
+        const sel = document.getElementById('rppBabSel');
+        const prev = sel.value;
+        sel.innerHTML = babs.map(x => `<option value="${x.id}">BAB ${x.bab}: ${esc(x.namaBab)}</option>`).join('');
+        if (babs.some(x => x.id === prev)) sel.value = prev;
+        const item = babs.find(x => x.id === sel.value) || babs[0];
+        if (!item) return;
+
+        const key = `${g}.${document.getElementById('rppDocType').value}.${item.id}`;
+        const ov = state.rppOverrides[key];
+        document.getElementById('rppModeBadge').textContent = ov ? 'MANUAL OVERRIDE' : 'AUTO';
+        document.getElementById('rppModeBadge').className = 'badge ' + (ov ? 'badge-amber' : 'badge-green');
+
+        const latestSes = state.sessions.find(s => s.grade === g);
+        document.getElementById('rppTopik').value = (ov && ov.topik) || item.juduls[0] || item.namaBab;
+        document.getElementById('rppTp').value = (ov && ov.tp) || `${item.atpCode}: Peserta didik kelas ${g} mampu memahami dan mempraktikkan ${item.namaBab}.`;
+        document.getElementById('rppInti').value = (ov && ov.inti) || `1. Memahami (Mindful): Eksplorasi materi ${item.namaBab}.\n2. Mengaplikasi (Meaningful): Praktik lab & LKPD.\n3. Merefleksi (Joyful): Presentasi & umpan balik (KKM ${state.cfg.kkm}).`;
+        document.getElementById('rppRefleksi').value = (ov && ov.ref) || (latestSes ? `Permasalahan (${latestSes.kelas}): ${latestSes.masalah}\nSaran: ${latestSes.saran}` : 'Pembelajaran berjalan kondusif.');
+        renderRppPaper();
+      }
+
+      function buildRppPaperHtml(forWord) {
+        const g = document.getElementById('rppGradeSel').value;
+        const dtype = document.getElementById('rppDocType').value;
+        const item = state.dbTitles.find(x => x.id === document.getElementById('rppBabSel').value) || state.dbTitles[0];
+        const titles = { rpp: 'MODUL AJAR / RPP DEEP LEARNING', cp: 'CAPAIAN PEMBELAJARAN (CP)', atp: 'ALUR TUJUAN PEMBELAJARAN (ATP)', prosem: 'PROGRAM SEMESTER (PROSEM)', prota: 'PROGRAM TAHUNAN (PROTA)', kktp: `KKTP (AUTO-KKM ${state.cfg.kkm})` };
+        return `${buildKop(forWord)}
+          <div class="doc-title">${titles[dtype]} — KELAS ${g}</div>
+          <div class="doc-sub">${esc(state.cfg.mapel)} | TP ${esc(state.cfg.tahunAjaran)} | Semester ${esc(state.cfg.semester)} | KKM ${state.cfg.kkm}</div>
+          <h4 class="p-sec">A. Identitas &amp; Kompetensi</h4>
+          <table class="p-table">
+            <tr><td style="width:28%;"><strong>BAB / Elemen</strong></td><td>BAB ${item.bab}: ${esc(item.namaBab)} (${esc(item.elemen)})</td></tr>
+            <tr><td><strong>Judul / Topik</strong></td><td><strong>${esc(document.getElementById('rppTopik').value)}</strong></td></tr>
+            <tr><td><strong>Capaian Pembelajaran</strong></td><td>${esc(item.cp)}</td></tr>
+            <tr><td><strong>Tujuan Pembelajaran</strong></td><td>${esc(document.getElementById('rppTp').value)}</td></tr>
+          </table>
+          <h4 class="p-sec">B. Langkah Pembelajaran Inti</h4>
+          <p>${esc(document.getElementById('rppInti').value).replace(/\n/g, '<br/>')}</p>
+          <h4 class="p-sec">C. Catatan Permasalahan &amp; Saran Tindak Lanjut (Sync Pilar 2)</h4>
+          <p>${esc(document.getElementById('rppRefleksi').value).replace(/\n/g, '<br/>')}</p>
+          ${buildTtd(forWord)}`;
+      }
+      function renderRppPaper() {
+        const paper = document.getElementById('rppPaperSel').value;
+        document.getElementById('rppPaperHost').innerHTML = `<div class="paper-sheet ${paper}" ${rppInline ? 'contenteditable="true"' : ''}>${buildRppPaperHtml(false)}</div>`;
+      }
+
+      /* 3C. BANK SOAL GEMINI */
+      function renderP3Soal() {
+        const g = document.getElementById('soalGrade').value;
+        const fl = document.getElementById('soalFlipLink');
+        if (FLIP_LINKS[g]) { fl.href = FLIP_LINKS[g]; fl.style.display = 'inline-flex'; } else fl.style.display = 'none';
+        const babs = state.dbTitles.filter(x => x.grade === g);
+        const sel = document.getElementById('soalBabSel');
+        const prev = sel.value;
+        sel.innerHTML = babs.map(x => `<option value="${x.id}">BAB ${x.bab}: ${esc(x.namaBab)} (${x.atpCode})</option>`).join('');
+        if (babs.some(x => x.id === prev)) sel.value = prev;
+      }
+
+      function renderSoalOutput() {
+        if (!currentSoalData) return;
+        document.getElementById('btnWordSoal').disabled = false;
+        document.getElementById('btnPrintSoal').disabled = false;
+        document.getElementById('btnPushSoalToP1').disabled = false;
+        const d = currentSoalData;
+        document.getElementById('soalResultHost').innerHTML = `
+          <div class="grid-3">
+            <div class="card"><div class="card-header"><div class="card-title">📋 Kisi-Kisi</div></div><div style="font-size:12px;" contenteditable="true">${(d.kisiKisi || []).map((k, i) => `<div style="margin-bottom:6px;"><strong>${i + 1}.</strong> ${esc(k)}</div>`).join('')}</div></div>
+            <div class="card"><div class="card-header"><div class="card-title">📝 Naskah Soal PG &amp; Esai</div></div><div style="font-size:12px;" contenteditable="true">
+              ${(d.soalPg || []).map((q, i) => `<div style="margin-bottom:9px;"><strong>${i + 1}.</strong> ${esc(q.pertanyaan)}<br/>A. ${esc(q.opsiA)}<br/>B. ${esc(q.opsiB)}<br/>C. ${esc(q.opsiC)}<br/>D. ${esc(q.opsiD)}</div>`).join('')}
+              <hr style="border-color:var(--border);"/>
+              ${(d.soalEsai || []).map((e, i) => `<div style="margin-bottom:7px;"><strong>Esai ${i + 1}.</strong> ${esc(e.pertanyaan)}</div>`).join('')}
+            </div></div>
+            <div class="card"><div class="card-header"><div class="card-title">🔑 Kunci &amp; Pembahasan</div></div><div style="font-size:12px;" contenteditable="true">
+              ${(d.soalPg || []).map((q, i) => `<div style="margin-bottom:6px;"><strong>No ${i + 1} (${esc(q.kunci)}):</strong> ${esc(q.pembahasan)}</div>`).join('')}
+              <hr style="border-color:var(--border);"/>
+              ${(d.soalEsai || []).map((e, i) => `<div style="margin-bottom:6px;"><strong>Esai ${i + 1}:</strong> ${esc(e.kunciRingkas)}</div>`).join('')}
+            </div></div>
+          </div>`;
+      }
+
+      function buildSoalPrintHtml(forWord) {
+        const d = currentSoalData;
+        return `${buildKop(forWord)}
+          <div class="doc-title">NASKAH SOAL ${esc(state.cfg.mapel)} — ${esc(d.judulPaket)}</div>
+          <div class="doc-sub">TP ${esc(state.cfg.tahunAjaran)} | Semester ${esc(state.cfg.semester)}</div>
+          <h4 class="p-sec">A. Pilihan Ganda</h4>
+          ${(d.soalPg || []).map((q, i) => `<p><strong>${i + 1}.</strong> ${esc(q.pertanyaan)}<br/>A. ${esc(q.opsiA)} &nbsp; B. ${esc(q.opsiB)} &nbsp; C. ${esc(q.opsiC)} &nbsp; D. ${esc(q.opsiD)}</p>`).join('')}
+          <h4 class="p-sec">B. Soal Esai</h4>
+          ${(d.soalEsai || []).map((e, i) => `<p><strong>${i + 1}.</strong> ${esc(e.pertanyaan)}</p>`).join('')}
+          <h4 class="p-sec">C. Kunci Jawaban &amp; Pembahasan</h4>
+          ${(d.soalPg || []).map((q, i) => `<p style="font-size:9pt;"><strong>PG ${i + 1} (${esc(q.kunci)}):</strong> ${esc(q.pembahasan)}</p>`).join('')}
+          ${(d.soalEsai || []).map((e, i) => `<p style="font-size:9pt;"><strong>Esai ${i + 1}:</strong> ${esc(e.kunciRingkas)}</p>`).join('')}
+          ${buildTtd(forWord)}`;
+      }
+
+      /* =====================================================================
+         EVENT BINDINGS
+         ===================================================================== */
+      document.querySelectorAll('.pillar-card').forEach(c => c.onclick = () => switchPillar(c.dataset.pillar));
+      document.querySelectorAll('.sub-tab-btn').forEach(b => b.onclick = () => switchSub(b.closest('.sub-tabs').dataset.subbar, b.dataset.sub));
+      document.getElementById('btnGlobalRefresh').onclick = () => { refreshActiveTab(); toast('Tampilan aktif berhasil disegarkan!', 'success'); };
+      document.getElementById('btnTestWa').onclick = () => {
+        const clean = state.cfg.publicUrl.replace(/^https?:\/\//, '');
+        document.getElementById('waIntentLink').href = `intent://${clean}#Intent;scheme=https;package=com.android.chrome;end`;
+        document.getElementById('waBanner').classList.add('show');
+        toast('Simulasi Banner In-App Browser WA ditampilkan di atas.', 'warn');
+      };
+      document.getElementById('btnSimWaBanner').onclick = () => document.getElementById('btnTestWa').click();
+
+      // Pillar 1 events
+      document.getElementById('btnPanicLock').onclick = () => { Object.keys(state.portals).forEach(k => state.portals[k] = false); saveState(true); renderP1Config(); toast('SEMUA PORTAL DIKUNCI!', 'warn'); };
+      document.getElementById('btnPanicOpen').onclick = () => { Object.keys(state.portals).forEach(k => state.portals[k] = true); saveState(true); renderP1Config(); toast('SEMUA PORTAL DIBUKA!', 'success'); };
+      ['liveExamSel', 'liveClassFilter', 'liveSearch'].forEach(id => document.getElementById(id).addEventListener('input', renderP1Live));
+      document.getElementById('chkLiveAuto').onchange = e => {
+        if (e.target.checked) liveTimer = setInterval(() => { renderP1Live(); toast('Auto-Refresh Live Score (15d).'); }, 15000);
+        else clearInterval(liveTimer);
+      };
+      document.getElementById('btnLiveRadar').onclick = () => { const c = document.getElementById('liveRadarCard'); c.style.display = c.style.display === 'none' ? 'block' : 'none'; };
+      document.getElementById('btnCopyWaBelum').onclick = () => {
+        const done = new Set(state.liveRows.map(r => r.nama.toLowerCase()));
+        const list = []; Object.keys(state.classes).forEach(k => state.classes[k].forEach(s => { if (!done.has(s.nama.toLowerCase())) list.push(`- ${s.nama} (${k})`); }));
+        copyText(`*SISWA BELUM PAS INFORMATIKA*\n${list.join('\n') || 'Semua sudah ujian.'}`, 'Daftar WA Belum Ujian disalin!');
+      };
+      document.getElementById('btnPullLiveToRekap').onclick = () => {
+        let cnt = 0;
+        Object.keys(state.classes).forEach(k => state.classes[k].forEach(s => {
+          const m = state.liveRows.find(r => r.nama.toLowerCase() === s.nama.toLowerCase());
+          if (m) { s.pas = m.skor; cnt++; }
+        }));
+        saveState(true); refreshActiveTab(); toast(`${cnt} skor PAS ditarik ke Rekap Nilai!`, 'success');
+      };
+      document.getElementById('btnLiveArchive').onclick = () => { state.liveArchives.push({ at: new Date().toISOString(), rows: state.liveRows.length }); saveState(true); toast('Snapshot Live Score diarsipkan!', 'success'); };
+      document.getElementById('csvLiveInput').onchange = e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader(); r.onload = ev => {
+          const lines = String(ev.target.result || '').split(/\r?\n/).filter(Boolean).slice(1);
+          lines.forEach(ln => { const c = ln.split(','); if (c.length >= 3) state.liveRows.push({ examId: document.getElementById('liveExamSel').value, kelas: c[0].trim(), nama: c[1].trim(), app: 'CSV', skor: Number(c[2]) || 0, waktu: 'CSV' }); });
+          saveState(true); renderP1Live(); toast(`${lines.length} baris CSV dimuat!`, 'success');
+        }; r.readAsText(f);
+      };
+      document.getElementById('rekapClassSel').onchange = renderP1Rekap;
+      document.getElementById('btnPreviewRapor').onclick = () => printIsolated(buildRaporHtml(document.getElementById('rekapClassSel').value, false), 'a4');
+      document.getElementById('btnWordRapor').onclick = async () => { await ensureLogosPng(); const k = document.getElementById('rekapClassSel').value; downloadWord(buildRaporHtml(k, true), `Rapor_${state.cfg.mapel}_${k}.doc`, 'a4', 'portrait'); };
+      document.getElementById('btnCsvRapor').onclick = () => {
+        const k = document.getElementById('rekapClassSel').value;
+        const csv = 'No,Nama,NH,UB,PAS,Esai,NA\n' + state.classes[k].map((s, i) => `${i + 1},"${s.nama}","${s.nh}",${s.ub},${s.pas},${s.esai},${computeServerNA_(s, state.weights).na}`).join('\n');
+        const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); const a = document.createElement('a'); a.href = url; a.download = `Rekap_${k}.csv`; a.click(); URL.revokeObjectURL(url);
+      };
+      document.getElementById('btnSaveMasterCfg').onclick = () => {
+        document.querySelectorAll('[data-cfg]').forEach(el => { state.cfg[el.dataset.cfg] = el.type === 'number' ? Number(el.value) : el.value; });
+        state.cfg.gasUrl = document.getElementById('cfgGasUrl').value.trim();
+        state.cfg.publicUrl = document.getElementById('cfgPublicUrl').value.trim();
+        state.weights.kkm = Number(state.cfg.kkm) || 70;
+        saveState(false); refreshActiveTab();
+      };
+
+      // Pillar 2 events (v8.0 Anti-Duplikasi + Delta Sync + WA)
+      ['p2Class', 'p2Date', 'p2Jam'].forEach(id => {
+        document.getElementById(id).addEventListener('change', () => {
+          initP2Draft(document.getElementById('p2Class').value, true);
+          renderP2Absen();
+        });
+      });
+      document.getElementById('p2BabSel').onchange = renderP2CpPreview;
+      document.getElementById('btnP2AllHadir').onclick = () => {
+        p2Draft.forEach(r => { r.status = 'H'; if (r.nh === '') r.nh = 80; });
+        renderP2Absen(); toast('Semua siswa diatur Hadir (H).', 'success');
+      };
+      document.getElementById('btnP2CopyWaAbsen').onclick = () => {
+        const kls = document.getElementById('p2Class').value;
+        const dt = document.getElementById('p2Date').value || todayISO();
+        const abs = p2Draft.filter(r => r.status !== 'H');
+        const list = abs.map(r => `- ${r.nama}: *${r.status}*${r.masalah ? ' (' + r.masalah + ')' : ''}`).join('\n');
+        copyText(`*REKAP ABSEN ${state.cfg.mapel} — KELAS ${kls}*\nTanggal: ${dt}\n${list || 'Alhamdulillah, semua siswa HADIR.'}`, 'Rekap absen WA disalin!');
+      };
+      ['matriksClassSel', 'matriksMonthSel'].forEach(id => document.getElementById(id).addEventListener('change', renderP2Matriks));
+      document.getElementById('btnCopyWaMatriks').onclick = () => {
+        const kls = document.getElementById('matriksClassSel').value;
+        const ym = document.getElementById('matriksMonthSel').value;
+        const rawan = (state.classes[kls] || []).filter(s => s.al >= 3 || s.lr >= 2).map(s => `- ${s.nama} (A:${s.al}, L:${s.lr})`);
+        copyText(`*LAPORAN KEHADIRAN BULAN ${ym} — KELAS ${kls}*\nSiswa perlu perhatian:\n${rawan.join('\n') || 'Tidak ada siswa rawan KKM.'}`, 'Ringkasan matriks WA disalin!');
+      };
+      document.getElementById('btnCloudSyncNow').onclick = async () => {
+        const ok = await pushCloudState_(false);
+        if (ok) await pullCloudState_(true);
+      };
+      document.getElementById('btnSaveP2Session').onclick = () => {
+        const kls = document.getElementById('p2Class').value;
+        const dt = document.getElementById('p2Date').value || todayISO();
+        const jam = document.getElementById('p2Jam').value.trim() || '1-2';
+        const item = state.dbTitles.find(x => x.id === document.getElementById('p2BabSel').value) || state.dbTitles[0];
+        const doSync = document.getElementById('chkP2Sync').checked;
+        const key = getSessionCompositeKey_(dt, kls, jam);
+        const existingIdx = state.sessions.findIndex(s => s.id === editingSessionId || getSessionCompositeKey_(s.date, s.kelas, s.jam) === key);
+        const existing = existingIdx >= 0 ? state.sessions[existingIdx] : null;
+
+        if (existing && existing.synced && Array.isArray(existing.records)) {
+          existing.records.forEach(oldRec => {
+            const st = (state.classes[kls] || []).find(s => s.id === oldRec.id);
+            if (!st) return;
+            if (oldRec.status === 'S') st.s = Math.max(0, (Number(st.s) || 0) - 1);
+            else if (oldRec.status === 'I') st.i = Math.max(0, (Number(st.i) || 0) - 1);
+            else if (oldRec.status === 'A') st.al = Math.max(0, (Number(st.al) || 0) - 1);
+            else if (oldRec.status === 'L') st.lr = Math.max(0, (Number(st.lr) || 0) - 1);
+            else if (oldRec.status === 'H' && oldRec.nh !== '') {
+              const parts = String(st.nh || '').split(',').map(x => x.trim()).filter(Boolean);
+              const pos = parts.lastIndexOf(String(oldRec.nh));
+              if (pos >= 0) parts.splice(pos, 1);
+              st.nh = parts.join(', ');
+            }
+          });
+        }
+
+        const cnt = { H: 0, S: 0, I: 0, A: 0, L: 0 };
+        let sumNh = 0, nNh = 0;
+        const records = p2Draft.map(r => ({ ...r }));
+        records.forEach(r => {
+          cnt[r.status]++;
+          if (r.status === 'H' && r.nh !== '') { sumNh += Number(r.nh); nNh++; }
+          if (doSync) {
+            const st = (state.classes[kls] || []).find(s => s.id === r.id);
+            if (st) {
+              if (r.status === 'H' && r.nh !== '') st.nh = st.nh ? `${st.nh}, ${r.nh}` : String(r.nh);
+              else if (r.status === 'S') st.s = (Number(st.s) || 0) + 1;
+              else if (r.status === 'I') st.i = (Number(st.i) || 0) + 1;
+              else if (r.status === 'A') st.al = (Number(st.al) || 0) + 1;
+              else if (r.status === 'L') st.lr = (Number(st.lr) || 0) + 1;
+              st.syncedFromP2 = true;
+            }
+          }
+        });
+
+        const sesObj = {
+          id: existing ? existing.id : ('SES-' + Date.now()),
+          date: dt, jam, kelas: kls, grade: item.grade, bab: item.bab, namaBab: item.namaBab,
+          judul: document.getElementById('p2JudulSel').value, cp: item.cp, atpCode: item.atpCode,
+          absSum: `H:${cnt.H} S:${cnt.S} I:${cnt.I} A:${cnt.A} L:${cnt.L}`,
+          avgNh: nNh ? (sumNh / nNh).toFixed(1) : '0.0',
+          masalah: document.getElementById('p2MasalahKelas').value.trim() || 'Pembelajaran kondusif.',
+          saran: document.getElementById('p2SaranKelas').value.trim() || 'Lanjutkan materi berikutnya.',
+          synced: doSync, records
+        };
+        if (existingIdx >= 0) state.sessions[existingIdx] = sesObj;
+        else state.sessions.unshift(sesObj);
+        editingSessionId = sesObj.id;
+        saveState(true);
+        switchSub('p2', 'p2-jurnal');
+        toast(existing ? 'Sesi diperbarui tanpa duplikasi & disinkronkan!' : 'Sesi baru disimpan & disinkronkan ke Pilar 1!', 'success');
+      };
+
+      // 2C Gemini Consultation
+      document.getElementById('aiConsultMode').onchange = renderP2Gemini;
+      document.getElementById('aiConsultTarget').onchange = renderAiCrossSummary;
+      document.getElementById('btnAskGeminiConsult').onclick = async () => {
+        const btn = document.getElementById('btnAskGeminiConsult');
+        const ctx = getSelectedConsultContext();
+        const note = document.getElementById('aiTeacherNote').value.trim();
+        btn.disabled = true; btn.innerHTML = `<span class="spinner"></span> Menganalisis dengan Gemini AI...`;
+
+        const prompt = `Anda adalah konsultan pedagogik Informatika SMP Kurikulum Merdeka. Analisis data berikut:\n${ctx.text}\nCatatan Guru: ${note || '-'}\nKembalikan JSON dengan key: diagnosis (string), strategiDiferensiasi (string), tugasRemedial (string), saranRpp (string), drafWa (string). Bahasa Indonesia santun & praktis.`;
+        let res = await callGeminiJson(prompt);
+        let src = 'Gemini AI Live';
+        if (!res) {
+          src = 'Analisis Cerdas Lokal (Fallback)';
+          res = {
+            diagnosis: `Berdasarkan data ${ctx.label}, kendala utama berasal dari ketidakhadiran/ketercapaian KKM (${state.weights.kkm}) pada komponen PAS & NH.`,
+            strategiDiferensiasi: 'Terapkan pendampingan kelompok kecil (tutor sebaya) dan beri lembar kerja langkah demi langkah (scaffolding).',
+            tugasRemedial: 'Berikan latihan terstruktur sesuai BAB terakhir disertai demonstrasi langsung di laboratorium komputer.',
+            saranRpp: `Tambahkan 10 menit sesi apersepsi diagnostik dan media visual interaktif pada pertemuan berikutnya di ${ctx.kls}.`,
+            drafWa: `Assalamu'alaikum Bapak/Ibu Wali Murid, kami dari Guru Informatika ${state.cfg.namaSekolah} ingin berkoordinasi mengenai perkembangan belajar ${ctx.label} agar dapat bersama-sama kita dampingi mencapai KKM ${state.weights.kkm}. Terima kasih.`
+          };
+        }
+        document.getElementById('aiConsultSource').textContent = src;
+        document.getElementById('aiConsultResult').innerHTML = `
+          <div class="ai-box"><div class="ai-box-title">1. Diagnosis Akar Masalah</div><div>${esc(res.diagnosis)}</div></div>
+          <div class="ai-box"><div class="ai-box-title">2. Strategi Pendampingan (Diferensiasi)</div><div>${esc(res.strategiDiferensiasi)}</div></div>
+          <div class="ai-box"><div class="ai-box-title">3. Tugas Remedial Spesifik</div><div>${esc(res.tugasRemedial)}</div></div>
+          <div class="ai-box"><div class="ai-box-title"><span>4. Saran Penyesuaian RPP</span><button class="btn btn-xs btn-indigo" id="btnSendSaranRpp">↪️ Kirim Saran ke Studio RPP Pilar 3</button></div><div>${esc(res.saranRpp)}</div></div>
+          <div class="ai-box"><div class="ai-box-title"><span>5. Draf Pesan WA Orang Tua / Wali Kelas</span><div style="display:flex;gap:5px;"><button class="btn btn-xs btn-green" id="btnCopyAiWa">📋 Salin WA</button><a class="btn btn-xs btn-teal" href="https://wa.me/?text=${encodeURIComponent(res.drafWa)}" target="_blank" rel="noopener">💬 Buka WhatsApp</a></div></div><div>${esc(res.drafWa)}</div></div>`;
+
+        document.getElementById('btnSendSaranRpp').onclick = () => {
+          switchPillar('p3'); switchSub('p3', 'p3-rpp');
+          document.getElementById('rppRefleksi').value = `Saran Gemini AI (${ctx.label}):\n${res.saranRpp}`;
+          renderRppPaper(); toast('Saran Gemini dikirim ke Studio RPP Pilar 3!', 'success');
+        };
+        document.getElementById('btnCopyAiWa').onclick = () => copyText(res.drafWa, 'Draf WA berhasil disalin!');
+        btn.disabled = false; btn.innerHTML = '✨ Minta Solusi &amp; Analisis Gemini AI';
+      };
+
+      // Pillar 3 events
+      document.getElementById('dbGradeFilter').onchange = renderP3Db;
+      document.getElementById('btnAddDb').onclick = () => openDbModal(null);
+      ['rppGradeSel', 'rppDocType', 'rppBabSel'].forEach(id => document.getElementById(id).onchange = renderP3Rpp);
+      document.getElementById('rppPaperSel').onchange = renderRppPaper;
+      ['rppTopik', 'rppTp', 'rppInti', 'rppRefleksi'].forEach(id => document.getElementById(id).oninput = () => {
+        const key = `${document.getElementById('rppGradeSel').value}.${document.getElementById('rppDocType').value}.${document.getElementById('rppBabSel').value}`;
+        state.rppOverrides[key] = { topik: document.getElementById('rppTopik').value, tp: document.getElementById('rppTp').value, inti: document.getElementById('rppInti').value, ref: document.getElementById('rppRefleksi').value };
+        document.getElementById('rppModeBadge').textContent = 'MANUAL OVERRIDE'; document.getElementById('rppModeBadge').className = 'badge badge-amber';
+        saveState(true); renderRppPaper();
+      });
+      document.getElementById('btnRppInline').onclick = () => { rppInline = !rppInline; document.getElementById('btnRppInline').classList.toggle('btn-primary', rppInline); renderRppPaper(); };
+      document.getElementById('btnRppResetAuto').onclick = () => {
+        const key = `${document.getElementById('rppGradeSel').value}.${document.getElementById('rppDocType').value}.${document.getElementById('rppBabSel').value}`;
+        delete state.rppOverrides[key]; saveState(true); renderP3Rpp(); toast('RPP dikembalikan ke AUTO.');
+      };
+      document.getElementById('btnRppPrint').onclick = () => printIsolated(buildRppPaperHtml(false), document.getElementById('rppPaperSel').value);
+      document.getElementById('btnRppWord').onclick = async () => { await ensureLogosPng(); downloadWord(buildRppPaperHtml(true), `Perangkat_Kls${document.getElementById('rppGradeSel').value}.doc`, document.getElementById('rppPaperSel').value, 'portrait'); };
+
+      // 3C Bank Soal Gemini
+      document.getElementById('soalGrade').onchange = renderP3Soal;
+      document.getElementById('btnGenSoal').onclick = async () => {
+        const btn = document.getElementById('btnGenSoal');
+        const g = document.getElementById('soalGrade').value;
+        const item = state.dbTitles.find(x => x.id === document.getElementById('soalBabSel').value);
+        const pgN = Number(document.getElementById('soalPgCount').value);
+        const esN = Number(document.getElementById('soalEsaiCount').value);
+        const lvl = document.getElementById('soalLevel').value;
+        const exc = document.getElementById('soalExcerpt').value.trim();
+
+        btn.disabled = true; btn.innerHTML = `<span class="spinner"></span> Menyusun Bank Soal via Gemini AI...`;
+        const prompt = `Buat Bank Soal Informatika SMP Kelas ${g} BAB ${item.bab}: ${item.namaBab} (CP: ${item.cp}, ATP: ${item.atpCode}). Jumlah: ${pgN} PG dan ${esN} Esai, level ${lvl}. Kutipan tambahan: ${exc || '-'}. Kembalikan JSON dengan struktur: { "kisiKisi": ["..."], "soalPg": [{"pertanyaan":"...","opsiA":"...","opsiB":"...","opsiC":"...","opsiD":"...","kunci":"A","pembahasan":"..."}], "soalEsai": [{"pertanyaan":"...","kunciRingkas":"..."}] }.`;
+        let res = await callGeminiJson(prompt);
+        if (!res || !Array.isArray(res.soalPg)) {
+          res = {
+            kisiKisi: Array.from({ length: pgN }, (_, i) => `Indikator ${i + 1}: Menerapkan konsep ${item.namaBab} (${lvl})`),
+            soalPg: Array.from({ length: pgN }, (_, i) => ({ pertanyaan: `Pada materi ${item.namaBab} (${item.atpCode}), langkah paling tepat untuk menyelesaikan studi kasus ke-${i + 1} adalah...`, opsiA: 'Menganalisis masalah dan menyusun langkah sistematis', opsiB: 'Menghapus seluruh data tanpa cadangan', opsiC: 'Mengabaikan aturan keamanan digital', opsiD: 'Menjalankan program tanpa pengujian', kunci: 'A', pembahasan: `Sesuai CP ${item.elemen}, pemecahan masalah harus sistematis dan teruji.` })),
+            soalEsai: Array.from({ length: esN }, (_, i) => ({ pertanyaan: `Jelaskan penerapan nyata materi ${item.namaBab} pada contoh ke-${i + 1} di lingkungan sekolah!`, kunciRingkas: `Menjelaskan konsep inti ${item.namaBab} beserta langkah penerapannya secara runtut.` }))
+          };
+        }
+        res.judulPaket = `Kelas ${g} — BAB ${item.bab}: ${item.namaBab}`;
+        res.grade = g;
+        currentSoalData = res;
+        state.bankSoalPacks.unshift(res);
+        saveState(true); renderSoalOutput();
+        btn.disabled = false; btn.innerHTML = '✨ Generate Bank Soal via Gemini AI';
+        toast('Bank Soal berhasil dibuat & siap diedit/export!', 'success');
+      };
+      document.getElementById('btnWordSoal').onclick = async () => { await ensureLogosPng(); downloadWord(buildSoalPrintHtml(true), `BankSoal_${currentSoalData.grade}.doc`, 'a4', 'portrait'); };
+      document.getElementById('btnPrintSoal').onclick = () => printIsolated(buildSoalPrintHtml(false), 'a4');
+      document.getElementById('btnPushSoalToP1').onclick = () => {
+        if (!currentSoalData) return;
+        const id = 'u' + (state.exams.length + 1);
+        state.exams.push({ id, label: `${id}: ${currentSoalData.judulPaket}`, grade: currentSoalData.grade });
+        saveState(true); renderHeader();
+        toast(`Paket ujian "${id}" berhasil didaftarkan ke Live Score Pilar 1!`, 'success');
+      };
+
+      /* =====================================================================
+         4-LAPIS RPC CONNECTOR (GOOGLE APPS SCRIPT ANTI-BLOKIR WA/HP)
+         Lapis 1: google.script.run | Lapis 2: POST omit | Lapis 3: GET | Lapis 4: JSONP
+         ===================================================================== */
+      async function callGasRpc_(action, payload) {
+        const gasUrl = (state.cfg && state.cfg.gasUrl) ? state.cfg.gasUrl.trim() : '';
+        if (window.google && window.google.script && window.google.script.run) {
+          try {
+            return await new Promise((resolve, reject) => {
+              window.google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).apiGateway(action, payload || {});
+            });
+          } catch (e) {}
+        }
+        if (!gasUrl || !/^https?:\/\//i.test(gasUrl)) return null;
+        try {
+          const rPost = await fetch(gasUrl, {
+            method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action, payload: payload || {} })
+          });
+          if (rPost.ok) return await rPost.json();
+        } catch (e) {}
+        try {
+          const qs = new URLSearchParams({ action, payload: JSON.stringify(payload || {}) }).toString();
+          const rGet = await fetch(`${gasUrl}?${qs}`, { method: 'GET', credentials: 'omit' });
+          if (rGet.ok) return await rGet.json();
+        } catch (e) {}
+        return await new Promise((resolve) => {
+          const cbName = '__gasJsonp_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+          const sc = document.createElement('script');
+          const timer = setTimeout(() => { cleanup(); resolve(null); }, 8000);
+          function cleanup() { clearTimeout(timer); delete window[cbName]; if (sc.parentNode) sc.parentNode.removeChild(sc); }
+          window[cbName] = (res) => { cleanup(); resolve(res); };
+          const qs = new URLSearchParams({ action, callback: cbName, payload: JSON.stringify(payload || {}) }).toString();
+          sc.src = `${gasUrl}?${qs}`;
+          sc.onerror = () => { cleanup(); resolve(null); };
+          document.head.appendChild(sc);
+        });
+      }
+      window.callGasRpc_ = callGasRpc_;
+
+      /* =====================================================================
+         PURE-JS PKZIP BUILDER (ZERO DEPENDENCY, STANDARD CRC-32 + UTF-8)
+         ===================================================================== */
+      const CRC_TABLE = (() => {
+        const t = new Uint32Array(256);
+        for (let i = 0; i < 256; i++) {
+          let c = i;
+          for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+          t[i] = c >>> 0;
+        }
+        return t;
+      })();
+
+      function crc32_(bytes) {
+        let c = 0xFFFFFFFF;
+        for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+        return (c ^ 0xFFFFFFFF) >>> 0;
+      }
+
+      function dosDateTime_(d) {
+        const dt = d || new Date();
+        const time = ((dt.getHours() & 0x1F) << 11) | ((dt.getMinutes() & 0x3F) << 5) | ((dt.getSeconds() >> 1) & 0x1F);
+        const date = (((Math.max(1980, dt.getFullYear()) - 1980) & 0x7F) << 9) | (((dt.getMonth() + 1) & 0x0F) << 5) | (dt.getDate() & 0x1F);
+        return { time, date };
+      }
+
+      function buildZipBlob_(files) {
+        const enc = new TextEncoder();
+        const { time, date } = dosDateTime_(new Date());
+        const localParts = [];
+        const cdParts = [];
+        let offset = 0;
+        let cdSize = 0;
+
+        files.forEach(file => {
+          const nameBytes = enc.encode(file.name);
+          const dataBytes = enc.encode(file.content);
+          const crc = crc32_(dataBytes);
+          const localOffset = offset;
+
+          const lh = new Uint8Array(30 + nameBytes.length + dataBytes.length);
+          const ldv = new DataView(lh.buffer);
+          ldv.setUint32(0, 0x04034b50, true);
+          ldv.setUint16(4, 20, true);
+          ldv.setUint16(6, 0x0800, true);
+          ldv.setUint16(8, 0, true);
+          ldv.setUint16(10, time, true);
+          ldv.setUint16(12, date, true);
+          ldv.setUint32(14, crc, true);
+          ldv.setUint32(18, dataBytes.length, true);
+          ldv.setUint32(22, dataBytes.length, true);
+          ldv.setUint16(26, nameBytes.length, true);
+          ldv.setUint16(28, 0, true);
+          lh.set(nameBytes, 30);
+          lh.set(dataBytes, 30 + nameBytes.length);
+          localParts.push(lh);
+          offset += lh.length;
+
+          const cd = new Uint8Array(46 + nameBytes.length);
+          const cdv = new DataView(cd.buffer);
+          cdv.setUint32(0, 0x02014b50, true);
+          cdv.setUint16(4, 20, true);
+          cdv.setUint16(6, 20, true);
+          cdv.setUint16(8, 0x0800, true);
+          cdv.setUint16(10, 0, true);
+          cdv.setUint16(12, time, true);
+          cdv.setUint16(14, date, true);
+          cdv.setUint32(16, crc, true);
+          cdv.setUint32(20, dataBytes.length, true);
+          cdv.setUint32(24, dataBytes.length, true);
+          cdv.setUint16(28, nameBytes.length, true);
+          cdv.setUint16(30, 0, true);
+          cdv.setUint16(32, 0, true);
+          cdv.setUint16(34, 0, true);
+          cdv.setUint16(36, 0, true);
+          cdv.setUint32(38, 0, true);
+          cdv.setUint32(42, localOffset, true);
+          cd.set(nameBytes, 46);
+          cdParts.push(cd);
+          cdSize += cd.length;
+        });
+
+        const eocd = new Uint8Array(22);
+        const edv = new DataView(eocd.buffer);
+        edv.setUint32(0, 0x06054b50, true);
+        edv.setUint16(4, 0, true);
+        edv.setUint16(6, 0, true);
+        edv.setUint16(8, files.length, true);
+        edv.setUint16(10, files.length, true);
+        edv.setUint32(12, cdSize, true);
+        edv.setUint32(16, offset, true);
+        edv.setUint16(20, 0, true);
+
+        return new Blob([...localParts, ...cdParts, eocd], { type: 'application/zip' });
+      }
+
+      /* =====================================================================
+         GENERATOR 6 FILE PRODUKSI UNTUK PAKET ZIP LENGKAP
+         ===================================================================== */
+      function buildExportedIndexHtml_(opts) {
+        const clone = document.documentElement.cloneNode(true);
+        const mb = clone.querySelector('#modalBackdrop');
+        if (mb) { mb.classList.remove('open'); const b = mb.querySelector('#modalBody'); if (b) b.innerHTML = ''; }
+        const tw = clone.querySelector('#toastWrap');
+        if (tw) tw.innerHTML = '';
+        const wb = clone.querySelector('#waBanner');
+        if (wb) wb.classList.remove('show');
+        const pa = clone.querySelector('#printArea');
+        if (pa) pa.innerHTML = '';
+
+        const head = clone.querySelector('head');
+        if (head) {
+          const oldCfg = head.querySelector('#deployCfgInject');
+          if (oldCfg) oldCfg.remove();
+          const mLink = document.createElement('link');
+          mLink.setAttribute('rel', 'manifest');
+          mLink.setAttribute('href', 'pwa/manifest.json');
+          head.appendChild(mLink);
+
+          const mTheme = document.createElement('meta');
+          mTheme.setAttribute('name', 'theme-color');
+          mTheme.setAttribute('content', '#090f1e');
+          head.appendChild(mTheme);
+
+          const cfgScript = document.createElement('script');
+          cfgScript.id = 'deployCfgInject';
+          cfgScript.textContent = 'window.__PORTAL_DEPLOY_CFG__ = ' + JSON.stringify({
+            gasUrl: opts.gasUrl,
+            publicUrl: opts.publicUrl,
+            geminiKey: opts.geminiKey || ''
+          }) + ';';
+          head.insertBefore(cfgScript, head.firstChild);
+        }
+        return '<!DOCTYPE html>\n' + clone.outerHTML;
+      }
+
+      function buildGasCodeGs_(opts) {
+        const c = state.cfg;
+        return [
+          '/**',
+          ' * ==========================================================================',
+          ' * BACKEND GOOGLE APPS SCRIPT — PORTAL TERPADU SMP NEGERI 25 KERINCI v7.0',
+          ' * 3 Pilar Terintegrasi + Anti-Blokir WA/HP (4-Lapis RPC + JSONP) + Gemini AI',
+          ' * ==========================================================================',
+          ' */',
+          '',
+          'const PROP_STATE_KEY = "SMPN25_PORTAL_V70_SERVER_STATE";',
+          '',
+          '/** Jalankan sekali dari Editor GAS untuk membuat seluruh lembar Spreadsheet otomatis */',
+          'function setupDatabaseSheets() {',
+          '  const ss = SpreadsheetApp.getActiveSpreadsheet();',
+          '  const defs = {',
+          '    "CONFIG": ["Key", "Value"],',
+          '    "REKAP_7A": ["No", "Nama", "NH", "UB", "PAS", "Esai", "Cat", "Lat", "Tmb", "S", "I", "A", "L", "UnlockKKM", "NA", "Status"],',
+          '    "REKAP_7B": ["No", "Nama", "NH", "UB", "PAS", "Esai", "Cat", "Lat", "Tmb", "S", "I", "A", "L", "UnlockKKM", "NA", "Status"],',
+          '    "REKAP_8A": ["No", "Nama", "NH", "UB", "PAS", "Esai", "Cat", "Lat", "Tmb", "S", "I", "A", "L", "UnlockKKM", "NA", "Status"],',
+          '    "REKAP_9A": ["No", "Nama", "NH", "UB", "PAS", "Esai", "Cat", "Lat", "Tmb", "S", "I", "A", "L", "UnlockKKM", "NA", "Status"],',
+          '    "LIVE_SCORE": ["Timestamp", "ExamID", "Kelas", "Nama", "Aplikasi", "Skor"],',
+          '    "JURNAL_MENGAJAR": ["ID", "Tanggal", "Jam", "Kelas", "BAB", "Judul_TP", "Absen", "Rata_NH", "Permasalahan", "Saran", "Synced"],',
+          '    "DB_KURIKULUM": ["ID", "Kelas", "BAB", "Elemen", "Nama_BAB", "CP", "Kode_ATP", "Daftar_Judul"],',
+          '    "BANK_SOAL": ["Timestamp", "Kelas", "Judul_Paket", "JSON_Soal"]',
+          '  };',
+          '  Object.keys(defs).forEach(function(name) {',
+          '    let sh = ss.getSheetByName(name);',
+          '    if (!sh) {',
+          '      sh = ss.insertSheet(name);',
+          '      sh.getRange(1, 1, 1, defs[name].length).setValues([defs[name]]).setFontWeight("bold").setBackground("#1e3a8a").setFontColor("#ffffff");',
+          '      sh.setFrozenRows(1);',
+          '    }',
+          '  });',
+          '  return { ok: true, message: "Seluruh 9 sheet Portal Terpadu v7.0 siap digunakan!" };',
+          '}',
+          '',
+          '/** Entry point GET — mendukung JSONP (?callback=...) untuk Anti-Blokir WA/HP Lapis 4 */',
+          'function doGet(e) {',
+          '  const params = (e && e.parameter) ? e.parameter : {};',
+          '  if (params.action) {',
+          '    let payload = {};',
+          '    try { if (params.payload) payload = JSON.parse(params.payload); } catch (err) {}',
+          '    const result = apiGateway(params.action, payload);',
+          '    const json = JSON.stringify(result);',
+          '    if (params.callback) {',
+          '      return ContentService.createTextOutput(params.callback + "(" + json + ");").setMimeType(ContentService.MimeType.JAVASCRIPT);',
+          '    }',
+          '    return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);',
+          '  }',
+          '  return HtmlService.createHtmlOutput("<h3>Backend Portal Terpadu ' + c.namaSekolah + ' v7.0 Aktif</h3><p>Gunakan domain statis Anti-Blokir WA: ' + opts.publicUrl + '</p>")',
+          '    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);',
+          '}',
+          '',
+          '/** Entry point POST — mendukung fetch credentials:"omit" Lapis 2 */',
+          'function doPost(e) {',
+          '  try {',
+          '    const body = JSON.parse((e && e.postData && e.postData.contents) ? e.postData.contents : "{}");',
+          '    const result = apiGateway(body.action || "ping", body.payload || {});',
+          '    return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(ContentService.MimeType.JSON);',
+          '  } catch (err) {',
+          '    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) })).setMimeType(ContentService.MimeType.JSON);',
+          '  }',
+          '}',
+          '',
+          '/** Gateway utama yang juga dipanggil oleh google.script.run (Lapis 1) */',
+          'function apiGateway(action, payload) {',
+          '  try {',
+          '    if (action === "ping") return { ok: true, version: "7.0", school: "' + c.namaSekolah + '", time: new Date().toISOString() };',
+          '    if (action === "setupSheets") return setupDatabaseSheets();',
+          '    if (action === "getState") {',
+          '      const raw = PropertiesService.getScriptProperties().getProperty(PROP_STATE_KEY);',
+          '      return { ok: true, state: raw ? JSON.parse(raw) : null };',
+          '    }',
+          '    if (action === "saveState") {',
+          '      PropertiesService.getScriptProperties().setProperty(PROP_STATE_KEY, JSON.stringify(payload.state || {}));',
+          '      syncStateToSheets_(payload.state || {});',
+          '      return { ok: true, savedAt: new Date().toISOString() };',
+          '    }',
+          '    if (action === "computeNA") {',
+          '      return { ok: true, result: computeServerNA_(payload.student || {}, payload.weights || {}) };',
+          '    }',
+          '    if (action === "askGemini") {',
+          '      return askGeminiServer_(payload.prompt || "");',
+          '    }',
+          '    return { ok: false, error: "Action tidak dikenal: " + action };',
+          '  } catch (err) {',
+          '    return { ok: false, error: String(err) };',
+          '  }',
+          '}',
+          '',
+          '/** Rumus Resmi Nilai Akhir Server (computeServerNA_) */',
+          'function computeServerNA_(s, w) {',
+          '  const nhArr = String(s.nh || "").split(",").map(function(x) { return parseFloat(x.trim()); }).filter(function(n) { return !isNaN(n); });',
+          '  const nhAvg = nhArr.length ? nhArr.reduce(function(a, b) { return a + b; }, 0) / nhArr.length : null;',
+          '  const ub = (s.ub !== "" && s.ub != null && !isNaN(parseFloat(s.ub))) ? parseFloat(s.ub) : null;',
+          '  const pas = (s.pas !== "" && s.pas != null && !isNaN(parseFloat(s.pas))) ? parseFloat(s.pas) : null;',
+          '  const esai = (s.esai !== "" && s.esai != null && !isNaN(parseFloat(s.esai))) ? parseFloat(s.esai) : null;',
+          '  let num = 0, den = 0;',
+          '  [{ v: nhAvg, bw: Number(w.wNh || 25) }, { v: ub, bw: Number(w.wUb || 25) }, { v: pas, bw: Number(w.wPas || 30) }, { v: esai, bw: Number(w.wEsai || 20) }].forEach(function(c) {',
+          '    if (c.v !== null) { num += c.v * c.bw; den += c.bw; }',
+          '  });',
+          '  const nilaiPersentase = den > 0 ? ((w.propMode !== false) ? num / den : num / 100) : 0;',
+          '  const al = Number(s.al) || 0, lr = Number(s.lr) || 0;',
+          '  const penalti = (al * Number(w.penA || 2)) + (lr * Number(w.penL || 3));',
+          '  const bonusBuku = (s.bukuCat ? 2 : 0) + (s.bukuLat ? 2 : 0);',
+          '  const tmbTotal = (Number(s.tmb) || 0) + bonusBuku;',
+          '  const sebelumCap = Number(w.minBase || 50) + nilaiPersentase - penalti;',
+          '  const capped = Math.min(Number(w.maxBase || 90), sebelumCap);',
+          '  const rawNa = Math.min(100, Math.max(0, capped + tmbTotal));',
+          '  const kkm = Number(w.kkm || 70);',
+          '  const lockTriggered = (al > 4) && (lr > 3);',
+          '  const finalNa = (lockTriggered && !s.kkmUnlocked) ? Math.min(rawNa, kkm - 1) : rawNa;',
+          '  return { na: Math.round(finalNa * 10) / 10, locked: lockTriggered && !s.kkmUnlocked, tuntas: finalNa >= kkm };',
+          '}',
+          '',
+          '/** Proxy Aman Gemini AI — Simpan GEMINI_API_KEY di Project Settings > Script Properties */',
+          'function askGeminiServer_(promptText) {',
+          '  const apiKey = PropertiesService.getScriptProperties().getProperty("GEMINI_API_KEY");',
+          '  if (!apiKey) return { ok: false, error: "GEMINI_API_KEY belum diatur di Script Properties." };',
+          '  const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey);',
+          '  const res = UrlFetchApp.fetch(url, {',
+          '    method: "post", contentType: "application/json", muteHttpExceptions: true,',
+          '    payload: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }], generationConfig: { responseMimeType: "application/json", temperature: 0.4 } })',
+          '  });',
+          '  const json = JSON.parse(res.getContentText());',
+          '  const txt = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts[0].text;',
+          '  return txt ? { ok: true, data: JSON.parse(txt) } : { ok: false, raw: json };',
+          '}',
+          '',
+          '/** Sinkronisasi Tabel Rekap & Jurnal ke Spreadsheet Aktif */',
+          'function syncStateToSheets_(st) {',
+          '  const ss = SpreadsheetApp.getActiveSpreadsheet();',
+          '  if (!ss || !st) return;',
+          '  if (st.classes && st.weights) {',
+          '    Object.keys(st.classes).forEach(function(kls) {',
+          '      const sh = ss.getSheetByName("REKAP_" + kls);',
+          '      if (!sh) return;',
+          '      const rows = st.classes[kls].map(function(s, i) {',
+          '        const r = computeServerNA_(s, st.weights);',
+          '        return [i + 1, s.nama, s.nh, s.ub, s.pas, s.esai, s.bukuCat ? "YA" : "-", s.bukuLat ? "YA" : "-", s.tmb, s.s, s.i, s.al, s.lr, s.kkmUnlocked ? "BUKA" : "-", r.na, r.locked ? "Kunci KKM" : (r.tuntas ? "Tuntas" : "Remedial")];',
+          '      });',
+          '      if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, 16).clearContent();',
+          '      if (rows.length) sh.getRange(2, 1, rows.length, 16).setValues(rows);',
+          '    });',
+          '  }',
+          '  const shJ = ss.getSheetByName("JURNAL_MENGAJAR");',
+          '  if (shJ && Array.isArray(st.sessions)) {',
+          '    const jRows = st.sessions.map(function(s) { return [s.id, s.date, s.jam, s.kelas, "BAB " + s.bab, s.judul, s.absSum, s.avgNh, s.masalah, s.saran, s.synced ? "YA" : "TIDAK"]; });',
+          '    if (shJ.getLastRow() > 1) shJ.getRange(2, 1, shJ.getLastRow() - 1, 11).clearContent();',
+          '    if (jRows.length) shJ.getRange(2, 1, jRows.length, 11).setValues(jRows);',
+          '  }',
+          '}'
+        ].join('\n');
+      }
+
+      function buildAppsScriptJson_() {
+        return JSON.stringify({
+          timeZone: 'Asia/Jakarta',
+          dependencies: {},
+          exceptionLogging: 'STACKDRIVER',
+          runtimeVersion: 'V8',
+          webapp: {
+            executeAs: 'USER_DEPLOYING',
+            access: 'ANYONE_ANONYMOUS'
+          }
+        }, null, 2);
+      }
+
+      function buildPwaManifest_() {
+        return JSON.stringify({
+          name: `Portal Terpadu ${state.cfg.namaSekolah} v7.0`,
+          short_name: 'Portal SMPN 25',
+          description: 'Portal Terpadu 3 Pilar: Live Score & Ujian, Mengajar + Gemini AI, Perangkat Ajar & Bank Soal.',
+          start_url: '../index.html',
+          display: 'standalone',
+          background_color: '#090f1e',
+          theme_color: '#090f1e',
+          orientation: 'any',
+          lang: 'id'
+        }, null, 2);
+      }
+
+      function buildServiceWorkerJs_() {
+        return [
+          'const CACHE_NAME = "smpn25-portal-v70";',
+          'const ASSETS = ["../", "../index.html", "./manifest.json"];',
+          'self.addEventListener("install", (e) => {',
+          '  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));',
+          '});',
+          'self.addEventListener("activate", (e) => {',
+          '  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim()));',
+          '});',
+          'self.addEventListener("fetch", (e) => {',
+          '  if (e.request.method !== "GET") return;',
+          '  e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));',
+          '});'
+        ].join('\n');
+      }
+
+      function buildReadmeTxt_(opts) {
+        return [
+          '========================================================================',
+          `  PORTAL TERPADU ${state.cfg.namaSekolah} — PAKET LENGKAP v7.0`,
+          '  3 Pilar Terintegrasi + Gemini AI + Anti-Blokir WA/HP (4-Lapis RPC)',
+          '========================================================================',
+          '',
+          'ISI PAKET ZIP INI:',
+          '1. index.html                   -> Aplikasi Web Lengkap 3 Pilar (siap buka offline / hosting)',
+          '2. gas-backend/Code.gs          -> Backend Google Apps Script (Spreadsheet + API + Proxy Gemini)',
+          '3. gas-backend/appsscript.json  -> Konfigurasi Manifest Google Apps Script (WIB / Anyone)',
+          '4. pwa/manifest.json            -> Manifest PWA agar bisa di-install ke Layar Utama HP',
+          '5. pwa/sw.js                    -> Service Worker untuk akses cepat & cadangan offline',
+          '6. README_PANDUAN_DEPLOY.txt    -> Panduan instalasi lengkap ini',
+          '',
+          'LANGKAH 1 — PEMAKAIAN LANGSUNG (TANPA SERVER):',
+          '- Ekstrak seluruh isi ZIP ke satu folder.',
+          '- Klik ganda file "index.html" menggunakan Chrome/Edge.',
+          '- Semua fitur (Live Score, Rekap computeServerNA_, Absen & Jurnal, Database BAB 7/8/9,',
+          '  Studio RPP Word 2 Logo 1:1, dan Bank Soal) langsung berjalan & tersimpan di browser.',
+          '',
+          'LANGKAH 2 — DEPLOY BACKEND GOOGLE APPS SCRIPT (OPSIONAL SYNC CLOUD):',
+          '1. Buka Google Sheets baru -> menu Ekstensi -> Apps Script.',
+          '2. Salin seluruh isi "gas-backend/Code.gs" ke editor Apps Script.',
+          '3. Jalankan fungsi "setupDatabaseSheets" sekali (izinkan akses) untuk membuat 9 sheet otomatis.',
+          '4. (Untuk Gemini AI di server) Buka Pengaturan Proyek -> Properti Skrip -> Tambah:',
+          '   Key: GEMINI_API_KEY  |  Value: <API Key Gemini Anda dari aistudio.google.com>',
+          '5. Klik Terapkan (Deploy) -> Deployment Baru -> Aplikasi Web:',
+          '   - Jalankan sebagai: Saya (Me)',
+          '   - Yang memiliki akses: Siapa saja (Anyone)',
+          '6. Salin URL /exec lalu tempel di tab Pilar 1D (Konfigurasi).',
+          '',
+          'LANGKAH 3 — HOSTING ANTI-BLOKIR WHATSAPP / HP (GRATIS):',
+          '1. Upload folder hasil ekstrak (index.html + folder pwa/) ke Cloudflare Pages atau GitHub Pages.',
+          `2. URL Domain Publik saat ini: ${opts.publicUrl}`,
+          `3. URL Backend GAS saat ini  : ${opts.gasUrl}`,
+          '4. Bagikan link domain bersih tersebut ke grup WhatsApp (bebas blokir multi-akun Google!).',
+          '',
+          `Disusun untuk: ${state.cfg.namaGuru} (${state.cfg.mapel} — ${state.cfg.namaSekolah})`,
+          '========================================================================'
+        ].join('\n');
+      }
+
+      function buildCompleteProjectFiles_(opts) {
+        return [
+          { name: 'index.html', desc: 'Aplikasi Utama 3 Pilar Lengkap + PWA + 4-Lapis RPC', content: buildExportedIndexHtml_(opts) },
+          { name: 'gas-backend/Code.gs', desc: 'Backend Google Apps Script (Spreadsheet + JSONP + Gemini)', content: buildGasCodeGs_(opts) },
+          { name: 'gas-backend/appsscript.json', desc: 'Manifest GAS (Timezone Asia/Jakarta & WebApp Access)', content: buildAppsScriptJson_() },
+          { name: 'pwa/manifest.json', desc: 'Manifest PWA Layar Utama Android/iOS Anti-Blokir WA', content: buildPwaManifest_() },
+          { name: 'pwa/sw.js', desc: 'Service Worker Caching & Offline Resilience', content: buildServiceWorkerJs_() },
+          { name: 'README_PANDUAN_DEPLOY.txt', desc: 'Panduan Lengkap Instalasi Offline, GAS & Cloudflare Pages', content: buildReadmeTxt_(opts) }
+        ];
+      }
+
+      function openZipPackagerModal() {
+        const opts = { gasUrl: state.cfg.gasUrl, publicUrl: state.cfg.publicUrl, geminiKey: GEMINI_API_KEY };
+        let files = buildCompleteProjectFiles_(opts);
+        const totalKb = (files.reduce((a, f) => a + new TextEncoder().encode(f.content).length, 0) / 1024).toFixed(1);
+
+        const bodyHtml = `
+          <div style="margin-bottom:10px;font-size:12.5px;">
+            Paket <strong>Portal_Terpadu_SMPN25_Kerinci_v7.0_Lengkap.zip</strong> berisi <strong>6 file produksi siap deploy</strong> (Total ~<span id="zipTotalKb">${totalKb}</span> KB). Anda dapat menyesuaikan konfigurasi di bawah sebelum mengunduh:
+          </div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div class="field"><label class="field-label">URL Backend GAS (/exec)</label><input type="text" id="zipGasUrl" value="${esc(opts.gasUrl)}" /></div>
+            <div class="field"><label class="field-label">Domain Statis Anti-Blokir WA</label><input type="text" id="zipPublicUrl" value="${esc(opts.publicUrl)}" /></div>
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <label class="field-label">Gemini API Key (Opsional — kosongkan jika ingin diatur di Script Properties GAS)</label>
+            <input type="text" id="zipGeminiKey" value="${esc(opts.geminiKey)}" placeholder="AIzaSy... (opsional)" />
+          </div>
+          <div class="zip-file-list" id="zipFileListHost">
+            ${files.map((f, idx) => `
+              <div class="zip-file-item">
+                <div><strong>📄 ${esc(f.name)}</strong><div style="font-size:11px;color:var(--muted);">${esc(f.desc)}</div></div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="badge badge-muted">${(new TextEncoder().encode(f.content).length / 1024).toFixed(1)} KB</span>
+                  <button class="btn btn-xs btn-accent" data-zip-prev="${idx}">👁️ Lihat Isi</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div id="zipPreviewHost" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--accent);font-weight:700;">
+              <span id="zipPreviewName"></span>
+              <button class="btn btn-xs" id="btnCopyZipFile">📋 Salin Kode</button>
+            </div>
+            <pre class="zip-code-preview" id="zipPreviewCode"></pre>
+          </div>
+        `;
+
+        showModal('📦 Paket Program Lengkap (.ZIP) — Siap Deploy', bodyHtml, [
+          { text: 'Tutup' },
+          {
+            text: '⬇️ Unduh Program Lengkap (.ZIP)',
+            cls: 'btn-green',
+            onClick: () => {
+              const finalOpts = {
+                gasUrl: (document.getElementById('zipGasUrl')?.value || state.cfg.gasUrl).trim(),
+                publicUrl: (document.getElementById('zipPublicUrl')?.value || state.cfg.publicUrl).trim(),
+                geminiKey: (document.getElementById('zipGeminiKey')?.value || '').trim()
+              };
+              const pack = buildCompleteProjectFiles_(finalOpts);
+              const blob = buildZipBlob_(pack);
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = 'Portal_Terpadu_SMPN25_Kerinci_v7.0_Lengkap.zip';
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(() => URL.revokeObjectURL(url), 2000);
+              toast('File ZIP lengkap (6 file produksi) berhasil diunduh!', 'success');
+            }
+          }
+        ]);
+
+        let activePreviewContent = '';
+        document.querySelectorAll('[data-zip-prev]').forEach(btn => {
+          btn.onclick = () => {
+            const idx = Number(btn.dataset.zipPrev);
+            const curOpts = {
+              gasUrl: document.getElementById('zipGasUrl').value.trim(),
+              publicUrl: document.getElementById('zipPublicUrl').value.trim(),
+              geminiKey: document.getElementById('zipGeminiKey').value.trim()
+            };
+            files = buildCompleteProjectFiles_(curOpts);
+            const target = files[idx];
+            activePreviewContent = target.content;
+            document.getElementById('zipPreviewHost').style.display = 'block';
+            document.getElementById('zipPreviewName').textContent = `Pratinjau: ${target.name}`;
+            document.getElementById('zipPreviewCode').textContent = target.content.slice(0, 6000) + (target.content.length > 6000 ? '\n\n... [Dipangkas di pratinjau — versi penuh 100% masuk ke file .ZIP]' : '');
+          };
+        });
+        const cpBtn = document.getElementById('btnCopyZipFile');
+        if (cpBtn) cpBtn.onclick = () => copyText(activePreviewContent, 'Isi file berhasil disalin!');
+      }
+
+      document.getElementById('btnOpenZipPackager').onclick = openZipPackagerModal;
+      document.getElementById('btnOpenZipFromCfg').onclick = openZipPackagerModal;
+
+      // Auto-deteksi In-App Browser WhatsApp/FB/IG & registrasi Service Worker saat dihosting
+      if (/WhatsApp|FBAN|FBAV|Instagram|Line/i.test(navigator.userAgent || '')) {
+        const clean = state.cfg.publicUrl.replace(/^https?:\/\//, '');
+        document.getElementById('waIntentLink').href = `intent://${clean}#Intent;scheme=https;package=com.android.chrome;end`;
+        document.getElementById('waBanner').classList.add('show');
+      }
+      if ('serviceWorker' in navigator && /^https?:$/i.test(location.protocol)) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+
+      document.getElementById('modalBackdrop').onclick = e => { if (e.target.id === 'modalBackdrop') closeModal(); };
+
+      // Init
+      initP2Draft('7A');
+      refreshActiveTab();
+      pullCloudState_(true);
+    })();
+  </script>
+
+</body></html>

@@ -1,0 +1,11 @@
+{
+  "name": "Portal Terpadu SMP NEGERI 25 KERINCI v7.0",
+  "short_name": "Portal SMPN 25",
+  "description": "Portal Terpadu 3 Pilar: Live Score & Ujian, Mengajar + Gemini AI, Perangkat Ajar & Bank Soal.",
+  "start_url": "../index.html",
+  "display": "standalone",
+  "background_color": "#090f1e",
+  "theme_color": "#090f1e",
+  "orientation": "any",
+  "lang": "id"
+}
