@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Siswa — SMP Negeri 25 Kerinci</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --blue: #1d4ed8;
+      --blue-dark: #1e3a8a;
+      --indigo: #4338ca;
+      --ok: #15803d;
+      --warn: #b45309;
+      --bad: #b91c1c;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* Split Login / Entry Shell (ATM / Amofi / Tiru Referensi) */
+    .split-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+    @media (max-width: 900px) {
+      .split-shell { grid-template-columns: 1fr; }
+      .visual-pane { min-height: 250px; }
+    }
+
+    .visual-pane {
+      background: linear-gradient(155deg, #1d4ed8 0%, #2563eb 48%, #0ea5e9 100%);
+      color: #fff;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .visual-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 2;
+    }
+    .badge-pill {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Animated SVG Illustration (Original, aman dari watermark/crop) */
+    .hero-anim {
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin: 14px 0;
+    }
+    .hero-anim svg {
+      width: min(360px, 85%);
+      height: auto;
+      filter: drop-shadow(0 18px 28px rgba(15, 23, 42, 0.25));
+    }
+    .float-slow { animation: floatY 3.6s ease-in-out infinite; }
+    .float-alt { animation: floatY 4.2s ease-in-out infinite reverse; }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .form-pane {
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 26px 20px;
+    }
+    .form-card { width: 100%; max-width: 440px; }
+
+    .school-head { text-align: center; margin-bottom: 18px; }
+    .logo-pair {
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      margin: 0 auto 12px;
+    }
+    .logo-frame {
+      width: 72px; height: 72px; border-radius: 14px;
+      background: #f8fafc; border: 1.5px solid var(--border);
+      padding: 5px; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+    .logo-frame img {
+      max-width: 100%; max-height: 100%; width: auto; height: auto;
+      object-fit: contain; display: block;
+    }
+    .ws-logos { display: flex; align-items: center; gap: 8px; }
+    .ws-logos img {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: #fff; padding: 2px; object-fit: contain;
+    }
+    .school-head h1 { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: -0.01em; }
+    .school-head p { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+
+    .mode-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: #f1f5f9; padding: 5px; border-radius: 12px; margin-bottom: 16px;
+    }
+    .mode-btn {
+      border: none; background: transparent; padding: 10px; border-radius: 9px;
+      font-weight: 800; font-size: 13px; color: #334155; cursor: pointer;
+    }
+    .mode-btn.active { background: #fff; color: var(--blue-dark); box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
+
+    label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    .field { margin-bottom: 12px; position: relative; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px;
+      font-size: 13.5px; font-family: inherit; background: #fff; color: var(--ink);
+    }
+    .btn {
+      border: 1px solid var(--border); background: #fff; color: var(--ink);
+      padding: 10px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    }
+    .btn-primary { width: 100%; background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .btn-warn { background: var(--warn); color: #fff; border-color: var(--warn); }
+    .btn-danger { background: var(--bad); color: #fff; border-color: var(--bad); }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 8px; }
+
+    /* Workspace setelah masuk */
+    .workspace { display: none; min-height: 100vh; }
+    .workspace.active { display: block; }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff; padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 1160px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .wrap { max-width: 1160px; margin: 18px auto 48px; padding: 0 14px; }
+    .card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; box-shadow: 0 6px 20px rgba(15,23,42,0.05); margin-bottom: 14px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .kpi .lbl { font-size: 12px; color: var(--muted); }
+    .kpi .val { font-size: 20px; font-weight: 800; margin-top: 2px; }
+
+    .proctor-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: #fef3c7; border: 1.5px solid #f59e0b; color: #78350f;
+      padding: 11px 14px; border-radius: 12px; margin-bottom: 12px; font-size: 13px; font-weight: 700;
+    }
+    .proctor-bar.alert { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+    .exam-frame-wrap {
+      position: relative; border: 2px solid #cbd5e1; border-radius: 14px; overflow: hidden; background: #0f172a;
+    }
+    iframe.gform-frame { width: 100%; height: 620px; border: 0; background: #fff; display: block; }
+    .lock-overlay {
+      position: absolute; inset: 0; background: rgba(15, 23, 42, 0.92); color: #fff;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px; z-index: 10;
+    }
+    .lock-overlay.show { display: flex; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; }
+
+    .toast {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; opacity: 0; transition: all .2s; z-index: 90; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <!-- HALAMAN MASUK PORTAL SISWA (SPLIT SCREEN) -->
+  <section class="split-shell" id="entryShell">
+    <div class="visual-pane">
+      <div class="visual-top">
+        <span class="badge-pill">PORTAL SISWA • TP 2026/2027</span>
+        <span class="badge-pill">ANTI-SWITCH GFORM</span>
+      </div>
+
+      <div class="hero-anim">
+        <!-- Gambar animasi SVG orisinal (siswa & siswi belajar) -->
+        <svg viewBox="0 0 360 240" role="img" aria-label="Animasi siswa dan siswi SMP Negeri 25 Kerinci">
+          <rect x="20" y="180" width="320" height="36" rx="18" fill="rgba(255,255,255,0.18)" />
+          <g class="float-slow">
+            <circle cx="120" cy="82" r="28" fill="#fde68a" />
+            <path d="M90 74 Q120 34 150 74 Z" fill="#1e293b" />
+            <rect x="92" y="112" width="56" height="68" rx="14" fill="#ffffff" />
+            <rect x="114" y="112" width="12" height="68" fill="#1d4ed8" />
+          </g>
+          <g class="float-alt">
+            <circle cx="242" cy="84" r="28" fill="#fed7aa" />
+            <path d="M210 86 Q242 32 274 86 L276 154 L208 154 Z" fill="#f8fafc" />
+            <rect x="216" y="114" width="52" height="66" rx="14" fill="#ffffff" />
+          </g>
+          <rect x="156" y="128" width="48" height="34" rx="6" fill="#facc15" />
+          <line x1="180" y1="128" x2="180" y2="162" stroke="#0f172a" stroke-width="2.5" />
+        </svg>
+        <h2 style="margin:6px 0 4px;font-size:21px;">Belajar Tertib &amp; Ujian Jujur</h2>
+        <p style="margin:0;font-size:13px;opacity:0.92;max-width:340px;">
+          Pilih mode <strong>Ujian (Google Form + Deteksi Pindah Aplikasi)</strong> atau <strong>Sisfo Siswa</strong>.
+        </p>
+      </div>
+
+      <div style="font-size:12px;opacity:0.88;z-index:2;">
+        SMP Negeri 25 Kerinci • Kec. Gunung Tujuh, Kab. Kerinci
+      </div>
+    </div>
+
+    <div class="form-pane">
+      <div class="form-card">
+        <div class="school-head">
+          <!-- Logo Sekolah & Logo Tut Wuri Handayani -->
+          <div class="logo-pair" aria-label="Logo SMPN 25 Kerinci dan Logo Tut Wuri Handayani">
+            <div class="logo-frame" title="Logo SMPN 25 Kerinci">
+              <img id="logoSekolahImg" src="assets/logo-smpn25-kerinci.jpg" alt="Logo SMPN 25 Kerinci" />
+            </div>
+            <div class="logo-frame" title="Logo Tut Wuri Handayani">
+              <img id="logoTwhImg" src="assets/logo-tut-wuri-handayani.png" alt="Logo Tut Wuri Handayani" />
+            </div>
+          </div>
+          <h1>SMP NEGERI 25 KERINCI</h1>
+          <p>Portal Siswa • Ujian Google Form &amp; Sisfo Siswa</p>
+        </div>
+
+        <div class="mode-switch">
+          <button type="button" class="mode-btn active" id="btnModeExam" onclick="setMode('exam')">📝 Ujian (GForm)</button>
+          <button type="button" class="mode-btn" id="btnModeSisfo" onclick="setMode('sisfo')">📊 Sisfo Siswa</button>
+        </div>
+
+        <div class="field">
+          <label>Nama Lengkap Siswa</label>
+          <input id="stuName" placeholder="Contoh: Aira Afifa" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>NIS / Username</label>
+            <input id="stuNis" placeholder="Contoh: 25001" />
+          </div>
+          <div class="field">
+            <label>Kelas</label>
+            <select id="stuClass">
+              <option>7A</option><option>7B</option><option>7C</option><option>7D</option>
+              <option>8A</option><option>8B</option><option>8C</option><option>8D</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="examConfigBox">
+          <div class="field">
+            <label>Link Google Form Ujian (embedded / viewform)</label>
+            <input id="gformUrl" placeholder="https://docs.google.com/forms/d/e/.../viewform?embedded=true" />
+          </div>
+          <div class="field">
+            <label>Batas Maksimal Pindah Aplikasi / Tab</label>
+            <select id="maxViolations">
+              <option value="2">2 Kali (Ketat)</option>
+              <option value="3" selected>3 Kali (Standar)</option>
+              <option value="5">5 Kali (Longgar)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" onclick="enterPortal()">➜ Masuk Portal Siswa</button>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+          <button type="button" class="btn btn-sm" onclick="document.getElementById('pickLogoSekolah').click()">🖼️ Ganti Logo Sekolah</button>
+          <button type="button" class="btn btn-sm" onclick="document.getElementById('pickLogoTwh').click()">🇮🇩 Ganti Logo TWH</button>
+          <input id="pickLogoSekolah" type="file" accept="image/*" hidden onchange="applyCustomLogo('sekolah', event)" />
+          <input id="pickLogoTwh" type="file" accept="image/*" hidden onchange="applyCustomLogo('twh', event)" />
+        </div>
+        <p style="font-size:11.5px;color:var(--muted);margin-top:10px;text-align:center;">
+          Catatan: Deteksi pindah aplikasi di browser web bekerja optimal pada <code>visibilitychange</code>, <code>blur</code>, dan <code>pagehide</code> (bukan blokir OS penuh).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKSPACE PORTAL SISWA -->
+  <section class="workspace" id="workspace">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="ws-logos">
+            <img id="wsLogoSekolah" src="assets/logo-smpn25-kerinci.jpg" alt="Logo SMPN 25 Kerinci" />
+            <img id="wsLogoTwh" src="assets/logo-tut-wuri-handayani.png" alt="Logo Tut Wuri Handayani" />
+          </div>
+          <div>
+          <strong id="wsTitle">SMP NEGERI 25 KERINCI — Portal Siswa</strong>
+          <div id="wsSub" style="font-size:12px;opacity:0.9;"></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="switchWorkspaceTab('exam')">📝 Ujian</button>
+          <button class="btn btn-sm" onclick="switchWorkspaceTab('sisfo')">📊 Sisfo Siswa</button>
+          <button class="btn btn-sm btn-danger" onclick="exitPortal()">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- TAB UJIAN GOOGLE FORM + DETEKSI PINDAH APLIKASI -->
+      <div id="tabExam" class="card">
+        <div class="proctor-bar" id="proctorBar">
+          <div>
+            🛡️ Status Pengawas: <span id="proctorStatus">Aktif</span> •
+            Pelanggaran Pindah Aplikasi/Tab: <strong id="violationCount">0</strong> / <strong id="violationMax">3</strong>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-ok" onclick="requestExamFullscreen()">⛶ Layar Penuh</button>
+            <button class="btn btn-sm btn-warn" onclick="exportProctorLog()">📥 Unduh Log</button>
+          </div>
+        </div>
+
+        <div class="exam-frame-wrap">
+          <div class="lock-overlay" id="lockOverlay">
+            <h3 style="margin:0 0 8px;">⚠️ Ujian Dikunci Sementara</h3>
+            <p id="lockReason" style="max-width:440px;font-size:13.5px;opacity:0.92;"></p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px;">
+              <input id="teacherUnlockPin" type="password" placeholder="PIN Pengawas (default: 1234)" style="width:220px;" />
+              <button class="btn btn-sm btn-ok" onclick="unlockExam()">Buka Kunci Pengawas</button>
+            </div>
+          </div>
+          <iframe id="gformFrame" class="gform-frame" sandbox="allow-forms allow-scripts allow-same-origin allow-popups"></iframe>
+        </div>
+
+        <div style="margin-top:12px;">
+          <strong>Log Deteksi Aktivitas Ujian</strong>
+          <div style="overflow-x:auto;margin-top:6px;">
+            <table>
+              <thead><tr><th>Waktu</th><th>Event</th><th>Keterangan</th></tr></thead>
+              <tbody id="proctorLogBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB SISFO SISWA -->
+      <div id="tabSisfo" class="card" style="display:none;">
+        <h3 style="margin:0 0 10px;">📊 Sisfo Siswa — SMP Negeri 25 Kerinci</h3>
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div class="kpi"><div class="lbl">Nama / NIS</div><div class="val" id="sInfoName" style="font-size:16px;">-</div></div>
+          <div class="kpi"><div class="lbl">Kehadiran (H/S/I/A)</div><div class="val">18 / 1 / 0 / 0</div></div>
+          <div class="kpi"><div class="lbl">Rata-rata Nilai</div><div class="val">86.5</div></div>
+        </div>
+        <table>
+          <thead><tr><th>Mata Pelajaran</th><th>Formatif</th><th>Sumatif</th><th>Nilai Akhir</th><th>Keterangan</th></tr></thead>
+          <tbody>
+            <tr><td>Informatika</td><td>86</td><td>88</td><td><strong>87</strong></td><td>Tuntas</td></tr>
+            <tr><td>Matematika</td><td>84</td><td>85</td><td><strong>85</strong></td><td>Tuntas</td></tr>
+            <tr><td>Bahasa Indonesia</td><td>88</td><td>87</td><td><strong>88</strong></td><td>Tuntas</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PROCTOR_KEY = 'SMPN25_GFORM_PROCTOR_V1';
+    let mode = 'exam';
+    let examActive = false;
+    let violations = 0;
+    let maxViolations = 3;
+    let locked = false;
+    let logs = [];
+    let lastSignalAt = 0;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function setMode(next) {
+      mode = next;
+      document.getElementById('btnModeExam').classList.toggle('active', next === 'exam');
+      document.getElementById('btnModeSisfo').classList.toggle('active', next === 'sisfo');
+      document.getElementById('examConfigBox').style.display = next === 'exam' ? 'block' : 'none';
+    }
+
+    function normalizeGFormUrl(raw) {
+      const u = (raw || '').trim();
+      if (!u) return 'about:blank';
+      if (u.includes('docs.google.com/forms') && !u.includes('embedded=true')) {
+        return u + (u.includes('?') ? '&embedded=true' : '?embedded=true');
+      }
+      return u;
+    }
+
+    function enterPortal() {
+      const nama = (document.getElementById('stuName').value || '').trim() || 'Siswa';
+      const nis = (document.getElementById('stuNis').value || '').trim() || '-';
+      const kelas = document.getElementById('stuClass').value;
+      maxViolations = Number(document.getElementById('maxViolations').value) || 3;
+
+      document.getElementById('wsSub').textContent = `${nama} • NIS ${nis} • Kelas ${kelas}`;
+      document.getElementById('sInfoName').textContent = `${nama} (${nis})`;
+      document.getElementById('violationMax').textContent = String(maxViolations);
+
+      document.getElementById('entryShell').style.display = 'none';
+      document.getElementById('workspace').classList.add('active');
+
+      if (mode === 'exam') {
+        const src = normalizeGFormUrl(document.getElementById('gformUrl').value);
+        document.getElementById('gformFrame').src = src;
+        examActive = true;
+        violations = 0;
+        locked = false;
+        logs = [];
+        document.getElementById('lockOverlay').classList.remove('show');
+        recordViolation('MULAI_UJIAN', `Sesi ujian dimulai untuk ${nama} (${kelas})`);
+        switchWorkspaceTab('exam');
+      } else {
+        examActive = false;
+        switchWorkspaceTab('sisfo');
+      }
+      renderLogs();
+    }
+
+    function exitPortal() {
+      examActive = false;
+      document.getElementById('gformFrame').src = 'about:blank';
+      document.getElementById('workspace').classList.remove('active');
+      document.getElementById('entryShell').style.display = 'grid';
+    }
+
+    function switchWorkspaceTab(tab) {
+      document.getElementById('tabExam').style.display = tab === 'exam' ? 'block' : 'none';
+      document.getElementById('tabSisfo').style.display = tab === 'sisfo' ? 'block' : 'none';
+    }
+
+    function requestExamFullscreen() {
+      const el = document.documentElement;
+      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+    }
+
+    function recordViolation(eventType, detail, countAsViolation = false) {
+      const now = new Date().toLocaleTimeString('id-ID');
+      logs.unshift({ time: now, event: eventType, detail });
+
+      if (countAsViolation) {
+        violations += 1;
+        document.getElementById('violationCount').textContent = String(violations);
+        document.getElementById('proctorBar').classList.add('alert');
+        document.getElementById('proctorStatus').textContent = 'Terdeteksi Pindah Aplikasi/Tab';
+        showToast(`Peringatan ${violations}/${maxViolations}: Terdeteksi beralih aplikasi!`);
+
+        if (violations >= maxViolations) {
+          locked = true;
+          document.getElementById('lockReason').textContent =
+            `Batas ${maxViolations}x pindah aplikasi/tab tercapai. Minta PIN pengawas untuk membuka kembali.`;
+          document.getElementById('lockOverlay').classList.add('show');
+        }
+      }
+      persistProctor();
+      renderLogs();
+    }
+
+    function handleSwitchSignal(source) {
+      if (!examActive || locked) return;
+      const now = Date.now();
+      // Debounce 1200ms agar visibilitychange + blur tidak dihitung ganda
+      if (now - lastSignalAt < 1200) return;
+      lastSignalAt = now;
+      recordViolation(source, 'Siswa meninggalkan halaman/aplikasi ujian Google Form.', true);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) handleSwitchSignal('VISIBILITY_HIDDEN');
+    });
+    window.addEventListener('blur', () => {
+      // Abaikan jika fokus masuk ke iframe Google Form itu sendiri
+      setTimeout(() => {
+        if (document.activeElement && document.activeElement.tagName === 'IFRAME') return;
+        if (document.hidden || !document.hasFocus()) handleSwitchSignal('WINDOW_BLUR');
+      }, 150);
+    });
+    window.addEventListener('pagehide', () => handleSwitchSignal('PAGE_HIDE'));
+
+    function unlockExam() {
+      const pin = (document.getElementById('teacherUnlockPin').value || '').trim();
+      if (pin !== '1234') return showToast('PIN pengawas salah (default: 1234).');
+      locked = false;
+      violations = 0;
+      document.getElementById('violationCount').textContent = '0';
+      document.getElementById('proctorBar').classList.remove('alert');
+      document.getElementById('proctorStatus').textContent = 'Dibuka Pengawas';
+      document.getElementById('lockOverlay').classList.remove('show');
+      document.getElementById('teacherUnlockPin').value = '';
+      recordViolation('UNLOCK_PENGAWAS', 'Kunci dibuka oleh pengawas.');
+    }
+
+    function persistProctor() {
+      try {
+        localStorage.setItem(PROCTOR_KEY, JSON.stringify({
+          updatedAt: new Date().toISOString(),
+          student: document.getElementById('wsSub').textContent,
+          violations, maxViolations, locked, logs
+        }));
+      } catch (e) {}
+    }
+
+    function renderLogs() {
+      document.getElementById('proctorLogBody').innerHTML = logs.map(l =>
+        `<tr><td>${esc(l.time)}</td><td><strong>${esc(l.event)}</strong></td><td>${esc(l.detail)}</td></tr>`
+      ).join('') || '<tr><td colspan="3">Belum ada aktivitas.</td></tr>';
+    }
+
+    const LOGO_STORAGE_KEY = 'SMPN25_CUSTOM_LOGOS_V1';
+    const DEFAULT_LOGOS = {
+      sekolah: 'assets/logo-smpn25-kerinci.jpg',
+      twh: 'assets/logo-tut-wuri-handayani.png'
+    };
+
+    function syncLogosUI() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(LOGO_STORAGE_KEY) || '{}'); } catch (e) {}
+      const sekSrc = saved.sekolah || DEFAULT_LOGOS.sekolah;
+      const twhSrc = saved.twh || DEFAULT_LOGOS.twh;
+      ['logoSekolahImg', 'wsLogoSekolah'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.src = sekSrc;
+      });
+      ['logoTwhImg', 'wsLogoTwh'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.src = twhSrc;
+      });
+    }
+
+    function applyCustomLogo(kind, evt) {
+      const file = evt.target && evt.target.files && evt.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem(LOGO_STORAGE_KEY) || '{}'); } catch (e) {}
+        saved[kind] = reader.result;
+        try { localStorage.setItem(LOGO_STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+        syncLogosUI();
+        showToast(kind === 'sekolah' ? 'Logo sekolah diperbarui!' : 'Logo Tut Wuri Handayani diperbarui!');
+      };
+      reader.readAsDataURL(file);
+      evt.target.value = '';
+    }
+
+    syncLogosUI();
+
+    function exportProctorLog() {
+      const blob = new Blob([JSON.stringify({ student: document.getElementById('wsSub').textContent, violations, logs }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `PROCTOR_GFORM_SMPN25_${Date.now()}.json`;
+      a.click();
+    }
+  </script>
+</body>
+</html>
